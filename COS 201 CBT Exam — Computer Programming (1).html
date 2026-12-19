@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COS 201 CBT — Computer Programming</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-sky-50 to-amber-50 text-slate-800 flex flex-col">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200 no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-extrabold flex items-center justify-center shadow-sm">
+          COS
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">COS 201 — Computer Programming</h1>
+          <p class="text-xs text-slate-500">Computer-Based Practice Assessment</p>
+        </div>
+      </div>
+      <div id="headerStatus" class="hidden items-center gap-3">
+        <div id="timerBadge" class="px-3.5 py-1.5 rounded-full font-mono text-sm font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
+          15:00
+        </div>
+        <button id="headerSubmitBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">
+          Submit
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <!-- Start Screen -->
+    <section id="startScreen" class="max-w-xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-4">
+        <span>30 Questions</span>
+        <span>•</span>
+        <span>15 Minutes</span>
+        <span>•</span>
+        <span>Auto-Shuffled</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Ready for COS 201?</h2>
+      <p class="text-sm text-slate-600 mb-6">
+        Enter your full name to begin. Questions and answer choices are shuffled for every attempt. Use <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border text-xs">1-4</kbd> or <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border text-xs">A-D</kbd> to answer and <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border text-xs">←/→</kbd> to navigate.
+      </p>
+
+      <form id="startForm" class="space-y-4" novalidate>
+        <div>
+          <label for="candidateName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Candidate Full Name <span class="text-rose-600">*</span>
+          </label>
+          <input
+            id="candidateName"
+            type="text"
+            required
+            placeholder="e.g., Victor Adeyemi"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900"
+          />
+          <p id="nameError" class="hidden mt-1.5 text-xs font-medium text-rose-600">Please enter your full name before starting the exam.</p>
+        </div>
+
+        <div>
+          <label for="weekFilter" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Course Week Scope (Optional)
+          </label>
+          <select
+            id="weekFilter"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white text-slate-900"
+          >
+            <option value="ALL">All Weeks (Week 1 – Week 9)</option>
+            <option value="1">Week 1 — Introduction to Computer Programming I</option>
+            <option value="2">Week 2 — Introduction to Python</option>
+            <option value="3">Week 3 — Control Structures &amp; Data Structures</option>
+            <option value="4">Week 4 — Variables, Scope, Data Types &amp; Strings</option>
+            <option value="5">Week 5 — String Formatting, Escapes &amp; Booleans</option>
+            <option value="6">Week 6 — Operators, Precedence &amp; Lists</option>
+            <option value="7">Week 7 — Tuples, Sets, Dictionaries &amp; Review</option>
+            <option value="8">Week 8 — Python Fundamentals &amp; Control Structures</option>
+            <option value="9">Week 9 — Python Fundamentals &amp; Control Structures</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-base shadow-lg shadow-indigo-200 transition"
+        >
+          Start COS 201 Exam
+        </button>
+      </form>
+    </section>
+
+    <!-- Exam Screen -->
+    <section id="examScreen" class="hidden space-y-5">
+      <!-- Progress & Meta -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-sm mb-2.5">
+          <div class="font-semibold text-slate-700">
+            Candidate: <span id="displayCandidate" class="text-indigo-700"></span>
+          </div>
+          <div class="text-slate-600 font-medium">
+            Answered: <span id="answeredCount" class="font-bold text-slate-900">0</span> / 30
+          </div>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Card -->
+        <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span id="questionNumberBadge" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">
+              Question 1 of 30
+            </span>
+            <span id="questionWeekBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">
+              Week 1
+            </span>
+          </div>
+
+          <h3 id="questionPrompt" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6"></h3>
+
+          <div id="optionsContainer" class="space-y-3"></div>
+
+          <div class="mt-7 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button id="prevBtn" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 font-semibold text-slate-700 disabled:opacity-40 transition">
+              ← Previous
+            </button>
+            <button id="nextBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigator -->
+        <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+          <h4 class="text-sm font-bold text-slate-900 mb-3">Question Navigator</h4>
+          <div id="navigatorGrid" class="grid grid-cols-6 gap-2 mb-4"></div>
+          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600 border-t border-slate-100 pt-3">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600"></span> Current</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Answered</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200"></span> Unanswered</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Results Screen -->
+    <section id="resultsScreen" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-lg print-card">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+          <div>
+            <p id="autoSubmitBanner" class="hidden inline-block mb-2 px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">
+              Time expired — Exam auto-submitted
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Exam Results — COS 201</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Candidate: <span id="resultCandidate" class="font-semibold text-slate-900"></span> • Scope: <span id="resultScope" class="font-semibold text-slate-900"></span>
+            </p>
+          </div>
+          <div class="text-right bg-indigo-50 border border-indigo-100 rounded-2xl px-5 py-3">
+            <div id="scoreText" class="text-3xl font-extrabold text-indigo-700">0 / 30</div>
+            <div id="percentText" class="text-xs font-bold text-indigo-900">0%</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 mb-6 text-center">
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div id="correctCount" class="text-xl font-extrabold text-emerald-700">0</div>
+            <div class="text-xs font-semibold text-emerald-800">Correct</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+            <div id="wrongCount" class="text-xl font-extrabold text-rose-700">0</div>
+            <div class="text-xs font-semibold text-rose-800">Incorrect</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-100 border border-slate-200">
+            <div id="skippedCount" class="text-xl font-extrabold text-slate-700">0</div>
+            <div class="text-xs font-semibold text-slate-700">Unanswered</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 no-print">
+          <button id="printBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition">
+            Print Results
+          </button>
+          <button id="copyBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
+            Copy Results to Clipboard
+          </button>
+          <button id="retryBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 font-semibold text-sm transition">
+            Retry Exam
+          </button>
+        </div>
+        <p id="copyFeedback" class="hidden mt-3 text-xs font-semibold text-emerald-700 no-print">Results copied to clipboard.</p>
+      </div>
+
+      <!-- Correction Review -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm print-card">
+        <h3 class="text-xl font-bold text-slate-900 mb-4">Detailed Correction Review</h3>
+        <div id="reviewContainer" class="space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900 mb-2">Submit COS 201 Exam?</h3>
+      <p id="modalSummary" class="text-sm text-slate-600 mb-5"></p>
+      <div class="flex justify-end gap-3">
+        <button id="cancelSubmitBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 font-semibold text-slate-700 hover:bg-slate-50">
+          Keep Answering
+        </button>
+        <button id="confirmSubmitBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 font-semibold text-white">
+          Confirm Submit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white/80 py-4 text-center text-xs sm:text-sm text-slate-600 no-print">
+    Built by <span class="font-bold text-slate-900">VICTOR ARTISTIC DESIGN</span>
+  </footer>
+
+  <script>
+    // Embedded COS 201 Question Bank (Weeks 1-9, 100 questions each = 900 total)
+    const QUESTION_BANK = [
+      // WEEK 1 (Q1-Q100)
+      {w:1,n:1,q:"Which official course code and title appear on the Week 1 lecture slides?",o:["CSC 201: Fundamentals of Software Engineering","COS 201: Computer Programming I","COS 201: Algorithms and Data Structures","CSC 201: Introduction to Computer Architecture"],a:1},
+      {w:1,n:2,q:"According to Week 1, a computer program is best defined as the implementation of:",o:["A hardware schematic converted into binary logic gates","A network protocol deployed across distributed servers","An algorithm in a programming language executable by a computer","A database schema translated into storage tables"],a:2},
+      {w:1,n:3,q:"Which statement accurately describes a key property of a computer program?",o:["It must be rewritten each time input values change","It executes strictly once per compilation cycle","It runs without relying on any programming language","It executes repeatedly using different input values"],a:3},
+      {w:1,n:4,q:"In Week 1, what term is commonly used to refer to computer programs collectively?",o:["Software","Firmware","Middleware","Hardware"],a:0},
+      {w:1,n:5,q:"Why is software considered essential to a computer system?",o:["It manufactures the internal logic circuits of the CPU","It controls everything the computer system does","It supplies electrical power to peripheral devices","It replaces the need for memory storage units"],a:1},
+      {w:1,n:6,q:"A programmer or software developer is specifically defined as a person with the training and skills to:",o:["Assemble, solder, and repair physical computer components","Administer, route, and monitor corporate network cables","Design, create, and test computer programs","Audit, license, and tax commercial software vendors"],a:2},
+      {w:1,n:7,q:"Computer programming is defined as the act of writing computer programs:",o:["Using binary switches to reconfigure motherboard circuits","Using flowcharts alone without translating them into code","Using spreadsheet formulas to store institutional records","Using a programming language to perform a specified task"],a:3},
+      {w:1,n:8,q:"Which pair of languages is listed in Week 1 among examples used to write computer programs?",o:["Perl and Ruby","Kotlin and Swift","Rust and Scala","Lua and Haskell"],a:0},
+      {w:1,n:9,q:"Why is Lady Ada Lovelace credited as the first computer programmer?",o:["She built the first electronic stored-program CPU in 1945","She created a program for Charles Babbage's Analytical Engine","She designed the FORTRAN compiler at IBM in 1954","She invented the UNIX operating system alongside Dennis Ritchie"],a:1},
+      {w:1,n:10,q:"In what year was a contemporary programming language named \"Ada\" in honour of Ada Lovelace?",o:["1954","1957","1979","1983"],a:2},
+      {w:1,n:11,q:"During which years did Ada Lovelace translate an article about the proposed Analytical Engine?",o:["1822-1823","1832-1833","1852-1853","1842-1843"],a:3},
+      {w:1,n:12,q:"Which two activities did Ada Lovelace theorize a computer could eventually perform?",o:["Play music and chess","Translate languages and paint","Drive vehicles and forecast weather","Compose poetry and perform surgery"],a:0},
+      {w:1,n:13,q:"Which organization is associated with the Ada computer programming language?",o:["National Aeronautics and Space Administration","U.S. Department of Defense","Bell Telephone Laboratories","International Business Machines"],a:1},
+      {w:1,n:14,q:"Which pioneer is regarded as the father of the computer for conceiving the difference and analytical engines?",o:["John von Neumann","Alan Turing","Charles Babbage","John Backus"],a:2},
+      {w:1,n:15,q:"Alan Turing is widely known in Week 1 for all of the following EXCEPT:",o:["The Halting problem and Turing machines","Crypto-analysis of the Enigma machine","The Turing test for computing intelligence","The Backus-Naur form for language syntax"],a:3},
+      {w:1,n:16,q:"Which concept was introduced by John von Neumann?",o:["Stored-program computer using a CPU and separate storage for instructions and data","Object-oriented encapsulation using classes and inheritance hierarchies","High-level formula translation for scientific and engineering computations","Revision control systems for tracking distributed source code edits"],a:0},
+      {w:1,n:17,q:"In von Neumann architecture, what does the separate storage unit hold?",o:["Only numerical data waiting for arithmetic operations","Both instructions and data used by the CPU","Only machine-language compilers and debuggers","Only operating system kernels and user files"],a:1},
+      {w:1,n:18,q:"Which two programming languages is John Backus credited with helping to develop?",o:["C and C++","Python and Perl","FORTRAN and ALGOL","COBOL and Pascal"],a:2},
+      {w:1,n:19,q:"Aside from language development, what notation did John Backus invent?",o:["UML class diagram notation","Big-O asymptotic notation","Entity-relationship notation","Backus-Naur form notation"],a:3},
+      {w:1,n:20,q:"Which programming paradigm did John Backus help popularize?",o:["Functional-level programming","Event-driven programming","Aspect-oriented programming","Logic-based programming"],a:0},
+      {w:1,n:21,q:"Who created the C programming language and was a key developer of the UNIX operating system?",o:["Bjarne Stroustrup","Dennis Ritchie","Linus Torvalds","Guido van Rossum"],a:1},
+      {w:1,n:22,q:"In what year did Dennis Ritchie receive the Turing Award?",o:["1970","1979","1983","1991"],a:2},
+      {w:1,n:23,q:"Which pair of achievements is attributed to Ken Thompson in Week 1?",o:["Creator of C++ and developer of the Emacs editor","Author of Python and creator of the Perl language","Inventor of FORTRAN and designer of the ALGOL standard","Principal creator of UNIX and co-creator of Go"],a:3},
+      {w:1,n:24,q:"Who is credited with the creation and development of the C++ programming language?",o:["Bjarne Stroustrup","Larry Wall","Richard Stallman","Dennis Ritchie"],a:0},
+      {w:1,n:25,q:"Which university is listed in Week 1 as Bjarne Stroustrup's academic chair location?",o:["Massachusetts Institute of Technology","Texas A&M University","Stanford University","Cardiff University"],a:1},
+      {w:1,n:26,q:"Who created the Perl programming language?",o:["Guido van Rossum","Ken Thompson","Larry Wall","John Backus"],a:2},
+      {w:1,n:27,q:"Which distinction did Larry Wall earn according to Week 1?",o:["First winner of the annual Turing Award for computing","Principal architect of the Linux kernel revision system","Lead organizer of the GNU free software project","First recipient of the Free Software Foundation Award"],a:3},
+      {w:1,n:28,q:"Who is the author of the Python programming language?",o:["Guido van Rossum","Larry Wall","Bjarne Stroustrup","Richard Stallman"],a:0},
+      {w:1,n:29,q:"According to Week 1's infographic, which company employed Guido van Rossum?",o:["Microsoft","Google","IBM","Sun Microsystems"],a:1},
+      {w:1,n:30,q:"Which two projects is Richard Stallman credited with creating or leading in Week 1?",o:["Linux kernel and Git revision control system","C++ language and Microsoft .NET platform","Emacs editor and the GNU project","UNIX kernel and Go programming language"],a:2},
+      {w:1,n:31,q:"Who initiated the development of both the Linux kernel and the Git revision control system?",o:["Richard Stallman","Ken Thompson","Dennis Ritchie","Linus Torvalds"],a:3},
+      {w:1,n:32,q:"Which three levels of computer programming languages are distinguished in Week 1?",o:["Machine, assembly, and high-level languages","Procedural, object-oriented, and functional languages","Compiled, interpreted, and scripted languages","Markup, styling, and database languages"],a:0},
+      {w:1,n:33,q:"Which level of programming language can a computer CPU execute directly?",o:["Assembly language","Machine language","High-level language","Markup language"],a:1},
+      {w:1,n:34,q:"Why is writing large programs directly in machine language considered impractical?",o:["It lacks support for arithmetic operations inside the CPU","It requires an internet connection during program execution","It involves thousands or millions of tedious binary instructions","It cannot be executed more than once on the same computer"],a:2},
+      {w:1,n:35,q:"What are the short words used in assembly language (such as add, mul, and mov) called?",o:["Keywords","Identifiers","Directives","Mnemonics"],a:3},
+      {w:1,n:36,q:"In assembly language, what operation does the mnemonic mov typically perform?",o:["Move a value to a location in memory","Multiply two integer operands together","Monitor CPU clock cycles for errors","Merge two separate source code files"],a:0},
+      {w:1,n:37,q:"Why are both machine language and assembly language classified as low-level languages?",o:["They are designed strictly for beginner programming courses","Assembly language is close in nature to machine language","They run exclusively on web servers rather than desktops","They require no translation before running on any processor"],a:1},
+      {w:1,n:38,q:"Which statement accurately compares assembly language to machine language in program length?",o:["Assembly language executes directly without any translator program","Assembly language requires only one instruction per complex application","Assembly language still requires many instructions for simple programs","Assembly language eliminates binary output entirely during translation"],a:2},
+      {w:1,n:39,q:"What special program translates an assembly language program into machine language?",o:["Compiler","Interpreter","Debugger","Assembler"],a:3},
+      {w:1,n:40,q:"In Week 1's diagram, which instruction sequence appears as input to the assembler?",o:["mov eax, Z / add eax, 2 / mov Y, eax","print \"Hello Earthling\"","10100001 / 10111000 / 10011110","LET Y = Z + 2 / END"],a:0},
+      {w:1,n:41,q:"In Week 1's assembler diagram, what binary output corresponds to the translated machine language program?",o:["00110011 / 01010101 / 11110000","10100001 / 10111000 / 10011110","11001100 / 10101010 / 00001111","10000001 / 11000011 / 11100111"],a:1},
+      {w:1,n:42,q:"What is the primary advantage of a high-level programming language over low-level languages?",o:["It executes directly on the CPU without translation","It eliminates all syntax and logical coding errors","It builds complex programs without vast low-level instructions","It uses strictly binary zeros and ones for clarity"],a:2},
+      {w:1,n:43,q:"Which high-level language was created in the 1970s primarily for U.S. Department of Defense applications?",o:["COBOL","Pascal","BASIC","Ada"],a:3},
+      {w:1,n:44,q:"What does the acronym BASIC stand for in Week 1?",o:["Beginners All-purpose Symbolic Instruction Code","Binary Algorithmic System for Integrated Computing","Business Application Standard for Interactive Coding","Basic Automated Syntax and Instruction Compiler"],a:0},
+      {w:1,n:45,q:"When and for what primary audience was BASIC originally designed?",o:["1950s, for defense missile guidance systems","Early 1960s, to be simple enough for beginners","1970s, for corporate banking ledgers","Early 1990s, for dynamic web server scripts"],a:1},
+      {w:1,n:46,q:"What does the acronym FORTRAN stand for?",o:["Format Translation Network","Formal Tree Analyzer","FORmula TRANslator","Forward Trace Router"],a:2},
+      {w:1,n:47,q:"Which distinction belongs to FORTRAN among programming languages?",o:["First language built for Windows GUI apps","First language named after a mathematician","First language developed at Bell Laboratories","First high-level programming language"],a:3},
+      {w:1,n:48,q:"In what year was FORTRAN invented by John Backus at IBM, and when was it commercially released?",o:["Invented in 1954, commercially released in 1957","Invented in 1950, commercially released in 1954","Invented in 1957, commercially released in 1960","Invented in 1962, commercially released in 1965"],a:0},
+      {w:1,n:49,q:"What does the acronym COBOL stand for?",o:["Computer Operations and Binary Object Language","Common Business-Oriented Language","Compiled Object-Based Operational Language","Central Business Organization Logic"],a:1},
+      {w:1,n:50,q:"In which decade and for what domain was COBOL created?",o:["1970s, for teaching structured programming","1960s, for defense embedded systems","1950s, for business applications","1990s, for web server scripting"],a:2},
+      {w:1,n:51,q:"When was Pascal created, and what was its original purpose?",o:["1954, for scientific formula calculation","1960, for commercial payroll systems","2000, for Microsoft .NET applications","1970, for teaching programming"],a:3},
+      {w:1,n:52,q:"Who was the Pascal programming language named in honour of?",o:["Blaise Pascal","Charles Babbage","Alan Turing","Dennis Ritchie"],a:0},
+      {w:1,n:53,q:"Where were the general-purpose programming languages C and C++ developed?",o:["Sun Microsystems","Bell Laboratories","IBM Research","Microsoft Corporation"],a:1},
+      {w:1,n:54,q:"Which company created C# around the year 2000, and for which platform?",o:["IBM, for the UNIX operating platform","Sun Microsystems, for the Java platform","Microsoft, for the Microsoft .NET platform","Google, for the Android mobile platform"],a:2},
+      {w:1,n:55,q:"Which company created the Java programming language in the early 1990s?",o:["Microsoft","Bell Laboratories","IBM","Sun Microsystems"],a:3},
+      {w:1,n:56,q:"Which general-purpose language created in the 1990s became popular for programs running on web servers?",o:["Ruby","Pascal","COBOL","Visual Basic"],a:0},
+      {w:1,n:57,q:"What is Visual Basic (VB) primarily designed for according to Week 1?",o:["Building low-level UNIX device drivers rapidly","Creating Windows-based applications quickly","Translating scientific FORTRAN equations into binary","Managing U.S. Department of Defense radar systems"],a:1},
+      {w:1,n:58,q:"Which overarching principle concludes Week 1's overview of high-level languages?",o:["Object-oriented languages always outperform procedural languages","Newer languages always replace older industrial languages completely","There is no best programming language; each has its applications","Interpreted languages are strictly superior to compiled languages"],a:2},
+      {w:1,n:59,q:"A high-level programming language is described on the FORTRAN slide as one that is:",o:["Tied strictly to a single processor's binary registers","Executed directly by the ALU without translation","Less readable for humans than raw mnemonic codes","Far removed from the computer's instruction architecture"],a:3},
+      {w:1,n:60,q:"What does the acronym IDE stand for?",o:["Integrated Development Environment","Interactive Debugging Engine","Internal Data Encoder","Instruction Decoding Editor"],a:0},
+      {w:1,n:61,q:"Which four components are listed as included in most IDEs?",o:["Assembler, web browser, spreadsheet, and firewall","Source code editor, compiler, build automation tools, and debugger","Interpreter, database server, image editor, and router","Operating system, text processor, hypervisor, and linker"],a:1},
+      {w:1,n:62,q:"Which component of an IDE is specifically used to type and modify program source code?",o:["Debugger","Compiler","Source code editor","Build automation tool"],a:2},
+      {w:1,n:63,q:"Which component of an IDE helps programmers find and fix defects in their code?",o:["Source code editor","Build automation tool","Assembler","Debugger"],a:3},
+      {w:1,n:64,q:"Which list contains ONLY languages categorized under \"Software Development Languages\" in Week 1?",o:["C, C++, C#, Pascal, Delphi, Visual Basic","HTML, XML, JavaScript, VBScript, PHP, ASP","C, HTML, XML, Java, Python, PHP","Pascal, Delphi, VBScript, JavaScript, ASP, C#"],a:0},
+      {w:1,n:65,q:"Which language appears in BOTH the \"Software Development Languages\" list and the \"Web Languages\" list in Week 1?",o:["Python","Java","Delphi","C++"],a:1},
+      {w:1,n:66,q:"What does the acronym HTML stand for?",o:["High-level Translation Markup Language","Hyperlink Transfer Management Language","Hyper Text Markup Language","Hypertext Transmission Module Language"],a:2},
+      {w:1,n:67,q:"What does the acronym XML stand for?",o:["Extended Machine Language","Executable Markup Logic","External Module Language","Extensible Markup Language"],a:3},
+      {w:1,n:68,q:"What does the acronym PHP stand for in Week 1?",o:["Hypertext Preprocessor","Personal Home Page Processor","Programmed HTML Parser","Procedural Host Protocol"],a:0},
+      {w:1,n:69,q:"What does the acronym ASP stand for under \"Web Languages\"?",o:["Automated Software Platform","Active Server Pages","Application Service Protocol","Advanced Scripting Parser"],a:1},
+      {w:1,n:70,q:"Which scripting pair is explicitly listed under \"Web Languages\" in Week 1?",o:["Delphi and Visual Basic","Python and Ruby","JavaScript and VBScript","C# and Pascal"],a:2},
+      {w:1,n:71,q:"Why must high-level language programs be translated by a compiler or an interpreter?",o:["High-level languages cannot store numeric variables in RAM","Operating systems block source files containing English keywords","Compilers compress program files to reduce hard-drive usage","The CPU understands only machine language instructions"],a:3},
+      {w:1,n:72,q:"How does a compiler process a high-level language program?",o:["It translates the program into machine language and executes afterward","It translates and executes each individual instruction line by line","It converts binary instructions back into assembly mnemonics","It executes high-level text directly without generating binary code"],a:0},
+      {w:1,n:73,q:"How does an interpreter process a high-level language program?",o:["It compiles the entire source file before running any line","It translates and executes instructions line by line immediately","It translates assembly mnemonics into reusable binary executables","It optimizes object files for execution without the interpreter"],a:1},
+      {w:1,n:74,q:"According to Figure 1 (compiling and executing), what can happen after a compiler produces the machine language program?",o:["The source file must be re-interpreted for every single execution","The CPU must run the compiler simultaneously during execution","The machine language program can be executed anytime without the compiler","Only one instruction can execute before returning to the compiler"],a:2},
+      {w:1,n:75,q:"According to Figure 2 (executing with an interpreter), what cycle repeats for each high-level instruction?",o:["Compile all lines, store binary, discard source, run CPU","Assemble mnemonics, link libraries, execute batch, exit","Load object file, bypass translator, run CPU, halt","Translate one instruction to machine language, execute immediately, repeat"],a:3},
+      {w:1,n:76,q:"Which high-level statement is used in both Figure 1 and Figure 2 to illustrate translation?",o:["print \"Hello Earthling\"","print \"Hello World\"","mov eax, Z","add eax, 2"],a:0},
+      {w:1,n:77,q:"Which translator pairs accurately with its source input language?",o:["Compiler - assembly language; Assembler - high-level language","Assembler - assembly language; Compiler - high-level language","Interpreter - machine language; Compiler - assembly language","Assembler - machine language; Interpreter - binary code"],a:1},
+      {w:1,n:78,q:"Which term describes the person who designs, creates, and tests computer programs?",o:["Systems analyst","Database administrator","Programmer (or software developer)","Network architect"],a:2},
+      {w:1,n:79,q:"Which of the following correctly matches the pioneer with their operating system contribution?",o:["John Backus - principal creator of Windows","Bjarne Stroustrup - creator of the GNU project","Larry Wall - key developer of UNIX","Linus Torvalds - initiator of the Linux kernel"],a:3},
+      {w:1,n:80,q:"Which scientist's name is attached to an annual award given for exceptional work in computing?",o:["Alan Turing","Charles Babbage","John von Neumann","John Backus"],a:0},
+      {w:1,n:81,q:"Which language creator was NOT mentioned alongside their language on page 6 or page 7 of Week 1?",o:["Dennis Ritchie - C","Ada Lovelace - Visual Basic","Larry Wall - Perl","Bjarne Stroustrup - C++"],a:1},
+      {w:1,n:82,q:"Which characteristic distinguishes a high-level language from an assembly language?",o:["High-level languages use mnemonics like add, mul, and mov","High-level languages are classified as low-level languages","High-level languages are far removed from instruction architecture","High-level languages are translated strictly by an assembler"],a:2},
+      {w:1,n:83,q:"Which language from Week 1 was originally designed in the early 1960s specifically for simplicity in learning?",o:["FORTRAN","COBOL","Ada","BASIC"],a:3},
+      {w:1,n:84,q:"Which language from Week 1 is associated with the .NET platform?",o:["C#","C++","Java","Delphi"],a:0},
+      {w:1,n:85,q:"Which language pair belongs strictly to the early 1990s in Week 1's table?",o:["C and C++","Java and Ruby","BASIC and COBOL","Pascal and Ada"],a:1},
+      {w:1,n:86,q:"Which pair of languages in Week 1 was created in the 1950s?",o:["BASIC and Pascal","Ada and C","FORTRAN and COBOL","Java and Ruby"],a:2},
+      {w:1,n:87,q:"Which of the following is NOT listed as a standard component of an Integrated Development Environment (IDE) in Week 1?",o:["Source code editor","Build automation tools","Debugger","Spreadsheets processor"],a:3},
+      {w:1,n:88,q:"In Figure 1, Step 1 translates the high-level program into machine language using a:",o:["Compiler","Interpreter","Assembler","Debugger"],a:0},
+      {w:1,n:89,q:"In Figure 2, what immediately receives the single machine language instruction 10100001 from the interpreter?",o:["Assembler","CPU","Compiler","Source editor"],a:1},
+      {w:1,n:90,q:"Which programming language is listed among the \"Software Development Languages\" immediately after Pascal?",o:["Java","Python","Delphi","Visual Basic"],a:2},
+      {w:1,n:91,q:"Which of these is categorized under \"Web Languages\" rather than \"Software Development Languages\" in Week 1?",o:["C#","Delphi","Visual Basic","PHP"],a:3},
+      {w:1,n:92,q:"In Week 1, what is the exact role of the mnemonic mul in assembly language?",o:["Multiply numbers","Move a value to memory","Measure CPU latency","Map virtual addresses"],a:0},
+      {w:1,n:93,q:"In Week 1, what is the exact role of the mnemonic add in assembly language?",o:["Address a memory cell","Add numbers","Allocate data dynamically","Append text strings"],a:1},
+      {w:1,n:94,q:"Which pioneer is associated with both the UNIX operating system and the Go programming language?",o:["Dennis Ritchie","Richard Stallman","Ken Thompson","Linus Torvalds"],a:2},
+      {w:1,n:95,q:"Which pioneer is associated with the Emacs editor and the free software movement?",o:["Larry Wall","Guido van Rossum","Linus Torvalds","Richard Stallman"],a:3},
+      {w:1,n:96,q:"Which pioneer is associated with ALGOL alongside FORTRAN?",o:["John Backus","Alan Turing","John von Neumann","Charles Babbage"],a:0},
+      {w:1,n:97,q:"What did Charles Babbage conceive before Ada Lovelace wrote her algorithm?",o:["Stored-program architecture and CPU","Difference engine and analytical engine","Turing machine and Enigma decoder","Backus-Naur form and compiler"],a:1},
+      {w:1,n:98,q:"Which statement correctly distinguishes a compiled executable from an interpreted execution?",o:["Compiled executables require line-by-line retranslation on every run","Interpreted execution produces a standalone compiler-free binary file","Compiled programs run anytime without invoking the compiler again","Interpreted programs cannot be executed on a physical CPU"],a:2},
+      {w:1,n:99,q:"Which software classification applies to languages like C, C++, Java, Python, and PHP?",o:["Machine languages","Assembly languages","Markup languages","High-level programming languages"],a:3},
+      {w:1,n:100,q:"Which statement summarizes Week 1's definition of a computer program?",o:["A reusable sequence of language instructions implementing an algorithm","A one-time binary script locked to a single input value","A hardware circuit diagram created without software developers","A theoretical mathematical proof that cannot run on computers"],a:0},
+
+      // WEEK 2 (Q1-Q100)
+      {w:2,n:1,q:"Which course code and title appear on the opening slide of Week 2?",o:["CSC 201: Computer Programming I","COS201: Computer Programming 1","COS 201: Python Programming Fundamentals","CSC 201: Scripting and Cloud Computing"],a:1},
+      {w:2,n:2,q:"Who created Python, and in what year was it released according to Week 2?",o:["Dennis Ritchie, 1979","Bjarne Stroustrup, 1985","Guido van Rossum, 1991","James Gosling, 1995"],a:2},
+      {w:2,n:3,q:"Which use case is NOT explicitly listed under \"What is Python?\" in Week 2?",o:["Web development (server-side)","Mobile native app compilation","System scripting","Mathematics"],a:1},
+      {w:2,n:4,q:"Which combination of capabilities is listed under \"What can Python do?\" in Week 2?",o:["Compile kernels, manage BIOS interrupts, and flash firmware","Connect to databases, read/modify files, and handle big data","Replace SQL engines, render GPUs directly, and manage DHCP","Enforce static types, eliminate garbage collection, and compile to BIOS"],a:1},
+      {w:2,n:5,q:"Under \"What can Python do?\", Python is described as suitable for both:",o:["Kernel driver development and embedded assembly","Rapid prototyping and production-ready software","Browser sandboxing and hardware synthesis","Static bytecode linking and manual memory paging"],a:1},
+      {w:2,n:6,q:"Which platform is explicitly named in Week 2's \"Why Python?\" cross-platform list?",o:["Arduino Uno","Raspberry Pi","Symbian OS","FreeBSD Jail"],a:1},
+      {w:2,n:7,q:"Why does Week 2 note that Python supports rapid prototyping?",o:["It pre-compiles every script into native machine code before saving","It runs on an interpreter system, executing code as soon as written","It enforces explicit variable declarations before runtime linking","It uses curly brackets to verify block scope prior to execution"],a:1},
+      {w:2,n:8,q:"Which three programming paradigms are listed under \"Why Python?\" in Week 2?",o:["Imperative, declarative, and reactive","Procedural, object-oriented, and functional","Structural, aspect-oriented, and logic-based","Event-driven, concurrent, and metaprogramming"],a:1},
+      {w:2,n:9,q:"How does Python typically terminate a command compared with several other languages in Week 2?",o:["Trailing colons","New lines","Closing brackets","Commas"],a:1},
+      {w:2,n:10,q:"How does Python define scope for loops, functions, and classes?",o:["Curly brackets enclosing nested statements","Indentation using whitespace at line starts","Explicit begin and end keyword pairs","Semicolon-delimited statement blocks"],a:1},
+      {w:2,n:11,q:"In Week 2's Google Colab setup steps, where do you sign in before creating a notebook?",o:["GitHub enterprise portal","Google/Gmail account","Microsoft live account","University LMS account"],a:1},
+      {w:2,n:12,q:"In Step 5 of the Google Colab instructions, what does tapping Connect do?",o:["Installs a local .py interpreter on device storage","Links the notebook to a temporary cloud computer","Exports code cells into a compiled executable","Disables line-by-line execution for syntax checking"],a:1},
+      {w:2,n:13,q:"Which file extension is shown when running a Python script from the Command Line?",o:[".pyc",".py",".pyw",".ipynb"],a:1},
+      {w:2,n:14,q:"Which command format executes a Python file in Week 2's Command Line example?",o:["run myfile.py","python myfile.py","exec myfile.py","py-run myfile.py"],a:1},
+      {w:2,n:15,q:"In Python, how do indentation rules differ from many other programming languages?",o:["Other languages forbid indentation inside functions","Indentation defines code blocks rather than aesthetics","Python ignores leading spaces during lexical parsing","Other languages require four spaces to compile"],a:1},
+      {w:2,n:16,q:"What is the minimum number of spaces required for Python indentation in Week 2?",o:["Two spaces","One space","Three spaces","Eight spaces"],a:1},
+      {w:2,n:17,q:"Which indentation practice is described as most common in Week 2?",o:["Two spaces","Four spaces","Six spaces","One tab stop"],a:1},
+      {w:2,n:18,q:"What happens if lines within the same Python code block use inconsistent space counts?",o:["Python automatically normalizes them to four spaces","Python raises an error during execution","Python executes the first line and skips the rest","Python treats the mismatched line as a comment"],a:1},
+      {w:2,n:19,q:"In Week 2, how is a variable created in Python?",o:["By declaring its data type with var","By assigning a value to it","By reserving memory with alloc","By importing it from builtins"],a:1},
+      {w:2,n:20,q:"Which statement about variable declaration commands is true in Python according to Week 2?",o:["Python requires let for mutable bindings","Python has no command for declaring variables","Python requires int or str prefixes","Python requires dim before first assignment"],a:1},
+      {w:2,n:21,q:"Which character begins a comment in Python?",o:["//","#","--","/*"],a:1},
+      {w:2,n:22,q:"How does Python treat the remainder of a line after #?",o:["As a docstring literal","As a comment","As a syntax warning","As a deferred statement"],a:1},
+      {w:2,n:23,q:"In a programming language, what are instructions executed by a computer called?",o:["Directives","Statements","Macros","Signatures"],a:1},
+      {w:2,n:24,q:"In which order are multiple statements in a Python program executed?",o:["Alphabetically by function name","Sequentially in written order","Reverse order from bottom to top","Concurrently across separate threads"],a:1},
+      {w:2,n:25,q:"In Week 2's three-line print() example, which line runs second?",o:["print(\"Hello World!\")","print(\"Have a good day.\")","print(\"Learning Python is fun!\")","print(\"Goodbye!\")"],a:1},
+      {w:2,n:26,q:"When placing multiple Python statements on one line, which separator is shown?",o:["Comma (,)","Semicolon (;)","Colon (:)","Pipe (|)"],a:1},
+      {w:2,n:27,q:"Why does Week 2 describe semicolons on a single line as rarely used?",o:["They trigger deprecation warnings in Colab","They make code harder to read","They disable print() newline output","They block variable reassignment"],a:1},
+      {w:2,n:28,q:"What occurs if two statements share one line without a newline or semicolon separator?",o:["Python concatenates both outputs automatically","Python produces an error","Python ignores the second statement","Python pauses for interactive confirmation"],a:1},
+      {w:2,n:29,q:"What is the best practice recommended in Week 2 for writing statements?",o:["Group related calls with semicolons","Place each statement on its own line","Indent standalone statements by four spaces","Prefix each statement with #"],a:1},
+      {w:2,n:30,q:"By default, how does each print() call format its output relative to the next call?",o:["Separated by a single tab character","Printed on a new line","Joined with a comma and space","Overwritten on the same cursor line"],a:1},
+      {w:2,n:31,q:"Which quote styles are valid for text literals in print() according to Week 2?",o:["Backticks only","Double (\") or single (') quotes","Triple angle brackets only","Guillemets (<<>>) only"],a:1},
+      {w:2,n:32,q:"What happens if text passed to print() is omitted from quotes?",o:["Python prints the literal text without spaces","Python raises an error","Python converts it to a comment","Python prompts for runtime string input"],a:1},
+      {w:2,n:33,q:"Which of the following best contrasts Python's block scoping with C-style languages in Week 2?",o:["Python relies on # markers; C uses tabs","Python uses indentation; others often use {}","Python uses end tags; others use newlines","Python requires semicolons; C uses indentation"],a:0},
+      {w:2,n:34,q:"In the valid if example from Week 2, what condition follows if?",o:["5 > 2;","5 > 2:","(5 > 2)","5 >= 2"],a:1},
+      {w:2,n:35,q:"Which error-prone if snippet appears in Week 2's indentation slide?",o:["if 5 > 2; followed by four spaces","if 5 > 2; followed by print(...)","x = 5 followed by y = \"Hello, World!\"","#This is a comment. followed by print(...)"],a:1},
+      {w:2,n:36,q:"In Week 2's variable example, what value is assigned to y?",o:["5","\"Hello, World!\"","Python is fun!","Hello World!"],a:1},
+      {w:2,n:37,q:"Which statement in Week 2 prints \"Python is fun!\"?",o:["echo(\"Python is fun!\")","print(\"Python is fun!\")","display(\"Python is fun!\")","write(\"Python is fun!\")"],a:1},
+      {w:2,n:38,q:"Which three-statement sequence is valid on a single line in Week 2?",o:["print(\"Hello\"), print(\"How are you?\"), print(\"Bye bye!\")","print(\"Hello\"); print(\"How are you?\"); print(\"Bye bye!\")","print(\"Hello\"): print(\"How are you?\"): print(\"Bye bye!\")","print(\"Hello\") | print(\"How are you?\") | print(\"Bye bye!\")"],a:1},
+      {w:2,n:39,q:"Which two print() calls both work for literal strings in Week 2?",o:["print([This will work!]) and print(<This also will work!>)","print(\"This will work!\") and print('This will also work!')","print(/This will work!/) and print(\\This will also work!\\)","print(This will work!) and print(\"This will also work!')"],a:1},
+      {w:2,n:40,q:"Why does Week 2 mention that Python has \"some similarities to the English language with influence from mathematics\"?",o:["To explain its readability-first syntax design","To justify mandatory type annotations","To contrast it with compiled machine code","To require semicolons at statement ends"],a:0},
+      {w:2,n:41,q:"Which step immediately precedes \"Create a notebook\" in Week 2's Google Colab guide?",o:["Tap the Run button","Sign in with Google/Gmail","Connect to cloud computer","Run python myfile.py"],a:1},
+      {w:2,n:42,q:"Which step immediately follows \"Create a notebook\" in Week 2's Google Colab guide?",o:["Tap Run on the left side","Connect to the Python computer","Open Chrome on mobile","Save a .py server file"],a:1},
+      {w:2,n:43,q:"Where is the Run button located in Week 2's Google Colab instructions?",o:["Top-right menu bar","Left side of the code box","Bottom status footer","Inside the file explorer"],a:1},
+      {w:2,n:44,q:"In the command-line example C:\\Users\\Your Name>python myfile.py, what role does myfile.py play?",o:["An interpreter binary","A Python source file","A cloud notebook export","A comment header"],a:1},
+      {w:2,n:45,q:"Which statement accurately describes x = 5 in Python according to Week 2?",o:["It reserves a fixed C-style integer register","It creates variable x upon assignment","It requires a trailing semicolon to bind","It declares a constant immutable symbol"],a:1},
+      {w:2,n:46,q:"What is the primary purpose of comments in Python as stated in Week 2?",o:["Accelerating bytecode execution","In-code documentation","Defining loop boundaries","Importing external modules"],a:1},
+      {w:2,n:47,q:"Which languages are explicitly contrasted with Python's lack of required semicolons in Week 2?",o:["Go and Rust","Java and C","Ruby and Perl","PHP and SQL"],a:1},
+      {w:2,n:48,q:"In the three-statement print() example, which statement executes last?",o:["print(\"Hello World!\")","print(\"Have a good day.\")","print(\"Learning Python is fun!\")","print(\"Bye bye!\")"],a:2},
+      {w:2,n:49,q:"Which invalid line appears in Week 2 under \"Semicolons (Optional, Rarely Used)\"?",o:["print(\"Hello\"); print(\"How are you?\"); print(\"Bye bye!\")","print(\"Python is fun!\") print(\"Really!\")","print(\"Hello World!\")","print('This will also work!')"],a:1},
+      {w:2,n:50,q:"Which feature of Python directly supports file and database workflows in Week 2?",o:["Built-in browser rendering engines","Database connectivity and file I/O","Hardware-level register locking","Static single-file binary linking"],a:1},
+      {w:2,n:51,q:"Which phrasing in Week 2 describes Python's line count relative to some other languages?",o:["Identical verbosity across all scripts","Fewer lines to write programs","Mandatory boilerplate headers","Strict two-line function limits"],a:1},
+      {w:2,n:52,q:"Which cloud environment is walked through step by step in Week 2?",o:["JupyterHub Enterprise","Google Colab","AWS Cloud9","Replit Teams"],a:1},
+      {w:2,n:53,q:"Which browser is named in Step 1 of Week 2's mobile Colab instructions?",o:["Safari","Google Chrome","Firefox Focus","Edge Mobile"],a:1},
+      {w:2,n:54,q:"What happens on the server/command-line path mentioned in Week 2?",o:["Code only runs inside Chrome tabs","A .py file runs via python","Semicolons become mandatory","Indentation is stripped out"],a:1},
+      {w:2,n:55,q:"Which statement about indentation in Python is FALSE according to Week 2?",o:["Spaces at line starts define blocks","Indentation is purely cosmetic like C","Missing indentation causes an error","Block spaces must stay consistent"],a:1},
+      {w:2,n:56,q:"Which value is assigned to x in Week 2's variables example?",o:["\"5\"","5","2","None"],a:1},
+      {w:2,n:57,q:"In #This is a comment. followed by print(\"Hello, World!\"), what executes?",o:["Both lines print output","Only print(\"Hello, World!\")","Neither line executes due to #","Only the comment text prints"],a:1},
+      {w:2,n:58,q:"Which statement about print() is supported by Week 2?",o:["It can be called only once per script","It can be called repeatedly","It requires single quotes exclusively","It suppresses newlines by default"],a:1},
+      {w:2,n:59,q:"Which pair of concepts is directly linked to \"workflow automation\" in Week 2?",o:["Using Python alongside software","Compiling assembly mnemonics","Writing CSS grid layouts","Configuring VLAN trunks"],a:0},
+      {w:2,n:60,q:"Which characteristic explains why Python scripts are portable across desktops and boards in Week 2?",o:["Multi-platform support (e.g., Raspberry Pi)","Hardware-specific register bindings","Mandatory Windows .exe packaging","Absence of an interpreter layer"],a:0},
+      {w:2,n:61,q:"Which structural contrast is highlighted under \"Python Syntax compared to other programming languages\"?",o:["Newlines vs. semicolons/parentheses","Tabs vs. square brackets","Colons vs. double slashes","Indentation vs. angle brackets"],a:0},
+      {w:2,n:62,q:"In Step 4 of Google Colab, what appears after tapping New notebook?",o:["A terminal shell with root access","A box for typing Python code","A compiler flag configuration modal","A local .py file selector"],a:1},
+      {w:2,n:63,q:"What happens if you omit indentation after if 5 > 2: in Python?",o:["Python assumes a single-line block","Python reports an error","Python defers execution to runtime","Python converts if to a comment"],a:1},
+      {w:2,n:64,q:"Why is x = 5 sufficient to introduce a variable in Python?",o:["Type inference requires explicit new","Assignment creates the variable","Global scope pre-allocates names","Declarations live in a header file"],a:1},
+      {w:2,n:65,q:"Which term equates to \"instructions to be executed by a computer\" in Week 2's Statements slide?",o:["Modules","Statements","Packages","Literals"],a:1},
+      {w:2,n:66,q:"In Week 2's multi-statement example, why does \"Learning Python is fun!\" appear last?",o:["It has the longest string literal","Statements run in written order","It uses double quotes instead of single","It is indented deeper than the rest"],a:1},
+      {w:2,n:67,q:"Which statement best characterizes ; in Python according to Week 2?",o:["Required after print() calls","Optional inline statement separator","Operator for string concatenation","Marker for block termination"],a:1},
+      {w:2,n:68,q:"Which mistake is explicitly warned about in Week 2's \"Print Text\" section?",o:["Using single quotes inside double quotes","Leaving text outside quotes","Calling print() more than twice","Indenting print() by four spaces"],a:1},
+      {w:2,n:69,q:"Which domain is NOT listed under Python's applications on slide 2 of Week 2?",o:["Server-side web development","Software development","System scripting","Circuit board etching"],a:3},
+      {w:2,n:70,q:"Which capability pairs \"big data\" in Week 2's overview?",o:["Complex mathematics","Manual memory paging","BIOS interrupt hooking","Static linker scripts"],a:0},
+      {w:2,n:71,q:"Which description best fits Python's readability goal in Week 2?",o:["Resembles English with math influence","Mirrors raw CPU opcode mnemonics","Enforces strict symbolic punctuation","Requires explicit pointer arithmetic"],a:0},
+      {w:2,n:72,q:"In Week 2's Colab guide, which step immediately follows typing code inside the box?",o:["Connect to the cloud computer","Tap the Run button","Create a new notebook","Sign in with Gmail"],a:1},
+      {w:2,n:73,q:"In the direct command-line snippet print(\"Hello, World!\"), what is shown immediately below it?",o:["A syntax error traceback","Hello, World!","None","A file path prompt"],a:1},
+      {w:2,n:74,q:"Which statement about Python indentation spaces is accurate according to Week 2?",o:["Every block must use exactly eight spaces","Any count of at least one works if consistent","Spaces are ignored after if headers","Tabs and spaces may alternate freely"],a:1},
+      {w:2,n:75,q:"Which two sample variables appear together on the Variables slide of Week 2?",o:["a = 10 and b = \"Hi\"","x = 5 and y = \"Hello, World!\"","n = 2 and msg = \"Python\"","k = 1 and text = \"Test\""],a:1},
+      {w:2,n:76,q:"Which statement is true about # in Python comments?",o:["It comments out only the next word","It comments to the end of the line","It must start at column zero only","It terminates the enclosing block"],a:1},
+      {w:2,n:77,q:"Which statement is NOT true about statements in Python according to Week 2?",o:["A statement usually ends at newline","Semicolons are mandatory like C","Multiple statements can use ;","Programs often contain many statements"],a:1},
+      {w:2,n:78,q:"In Week 2's single-line semicolon example, which greeting appears in the middle?",o:["Hello","How are you?","Bye bye!","Really!"],a:1},
+      {w:2,n:79,q:"Which phrasing captures Python's balance between quick iteration and scale in Week 2?",o:["Rapid prototyping or production software","Batch compilation or manual punch cards","Static typing or zero-copy assembly","Sandbox scripting or firmware flashing"],a:0},
+      {w:2,n:80,q:"Which phrasing describes why Python code can be executed quickly in Week 2?",o:["Interpreter-based immediate execution","Hardware-assisted JIT transpilation","Mandatory ahead-of-time linking","Pre-allocated kernel modules"],a:0},
+      {w:2,n:81,q:"Which construct is explicitly named as having scope defined by indentation in Week 2?",o:["Loops, functions, and classes","Imports, comments, and literals","Modules, packages, and wheels","Exceptions, decorators, and generators"],a:0},
+      {w:2,n:82,q:"In Step 5 of Colab, what does Week 2 say about waiting after tapping Connect?",o:["It rebuilds the local Python runtime","It takes a few seconds to connect","It downloads all .py dependencies","It formats the notebook output cell"],a:1},
+      {w:2,n:83,q:"Which shell prompt format is shown in Week 2's .py execution example?",o:["user@linux:~$","C:\\Users\\Your Name>"," >>>","PS C:\\>"],a:1},
+      {w:2,n:84,q:"In Week 2's valid if block, what string is printed?",o:["Hello, World!","Five is greater than two!","Python is fun!","This will work!"],a:1},
+      {w:2,n:85,q:"Which keyword is absent in Python compared with typed languages when creating variables?",o:["print","A declaration keyword","if","#"],a:1},
+      {w:2,n:86,q:"What does Week 2 call the text placed after # in source code?",o:["Metadata","In-code documentation","Docstring","Annotation"],a:1},
+      {w:2,n:87,q:"Which statement is true about line endings in Python programs?",o:["They act as statement delimiters","They trigger indentation errors alone","They require backslash escapes","They compile into no-op instructions"],a:0},
+      {w:2,n:88,q:"In the three-statement example, what is the second executed action?",o:["Printing \"Hello World!\"","Printing \"Have a good day.\"","Printing \"Learning Python is fun!\"","Exiting the interpreter loop"],a:1},
+      {w:2,n:89,q:"Why does Week 2 discourage cramming multiple statements onto one line with ;?",o:["It prevents execution in Colab","It reduces code readability","It disables string literals","It causes a syntax error"],a:1},
+      {w:2,n:90,q:"Which example from Week 2's \"Print Text\" slide demonstrates single quotes?",o:["print(\"This will work!\")","print('This will also work!')","print(\"Hello World!\")","print('Hello, World!')"],a:1},
+      {w:2,n:91,q:"Which Python release year is paired with Guido van Rossum in Week 2?",o:["1989","1991","1994","2000"],a:0},
+      {w:2,n:92,q:"Which task is explicitly associated with file handling in Week 2?",o:["Reading and modifying files","Encrypting disk partitions","Mounting ISO images natively","Compressing ZIP archives only"],a:0},
+      {w:2,n:93,q:"Which punctuation is contrasted with Python's newlines for ending commands?",o:["Semicolons or parentheses","Colons or brackets","Hyphens or tildes","Quotes or asterisks"],a:0},
+      {w:2,n:94,q:"In Step 2 of Google Colab's instructions, what destination is given?",o:["Google Colab","Python.org Downloads","GitHub Codespaces","VS Code Web"],a:0},
+      {w:2,n:95,q:"Which statement describes print(\"Hello, World!\") in Week 2's command-line section?",o:["Direct execution in Command Line","Compiled binary invocation","Commented documentation line","Variable assignment statement"],a:0},
+      {w:2,n:96,q:"What happens if you omit indentation inside a Python block?",o:["Python raises an error","Python inserts two spaces","Python skips the condition","Python runs in strict mode"],a:0},
+      {w:2,n:97,q:"Which phrase summarizes how Python treats variables in Week 2?",o:["Created upon value assignment","Declared with explicit types","Bound to fixed memory addresses","Initialized to zero by default"],a:0},
+      {w:2,n:98,q:"Which example shows a comment before a print() call in Week 2?",o:["#This is a comment. then print(\"Hello, World!\")","//This is a comment. then print(\"Hello, World!\")","/*This is a comment.*/ then print(\"Hello, World!\")","--This is a comment. then print(\"Hello, World!\")"],a:0},
+      {w:2,n:99,q:"Which statement accurately describes print(\"Python is fun!\") in Week 2?",o:["A statement displaying screen output","A comment describing execution","A variable declaration command","A file-system import directive"],a:0},
+      {w:2,n:100,q:"Which line pair is juxtaposed to show invalid same-line statements in Week 2?",o:["print(\"Python is fun!\") print(\"Really!\")","print(\"Hello\"); print(\"Bye bye!\")","x = 5 and y = \"Hello, World!\"","print(\"This will work!\") and print('This will also work!')"],a:0},
+
+      // WEEK 3 (Q1-Q100)
+      {w:3,n:1,q:"Which escape sequence moves the screen cursor to the beginning of the next line?",o:["\\r","\\n","\\t","\\b"],a:1},
+      {w:3,n:2,q:"Which escape sequence moves the screen cursor to the beginning of the current line without advancing?",o:["\\n","\\v","\\r","\\f"],a:2},
+      {w:3,n:3,q:"What does the \\b escape sequence perform in console output?",o:["Inserts a tab stop","Sounds the system bell","Prints a literal backslash","Moves cursor back one space"],a:3},
+      {w:3,n:4,q:"Which escape sequence is documented as sounding the system bell?",o:["\\a","\\t","\\r","\\\""],a:0},
+      {w:3,n:5,q:"Which single-line print() call matches the three-line output I'm, learning, \"Python\"?",o:["print('I\\'m\\nlearning\\n\"Python\"')","print(\"I'm\\nlearning\\n\\\"Python\\\"\")","print(\"I'm\\tlearning\\t\\\"Python\\\"\")","print('I\\'m\\rlearning\\r\"Python\"')"],a:1},
+      {w:3,n:6,q:"In Week 3's good-programming-practice guidance, every program should begin with:",o:["An import statement block","A global constant dictionary","A comment stating its purpose","A single-line docstring print"],a:2},
+      {w:3,n:7,q:"Which object type example in Week 3 represents a complex number literal?",o:["3.1415","Decimal","Fraction","3+4j"],a:3},
+      {w:3,n:8,q:"Which literal in Week 3 represents a byte string object?",o:["b'a\\x01c'","\"guido's\"","'spam'","set('abc')"],a:0},
+      {w:3,n:9,q:"In Python, what is the primary role of = in an assignment statement?",o:["Tests equality of values","Binds a value to a variable","Copies memory in place","Declares a static type"],a:1},
+      {w:3,n:10,q:"In Week 3's variable-binding diagram, what does the arrow from a to 2 illustrate?",o:["Arithmetic mutation of 2","Reserved memory allocation","Name-to-object reference binding","Type casting into integer"],a:2},
+      {w:3,n:11,q:"Which identifier naming rule is explicitly stated in Week 3?",o:["Spaces are allowed after underscores","Digits may begin an identifier","Reserved words may be shadowed","First character is letter or underscore"],a:3},
+      {w:3,n:12,q:"Why are names like sub_total preferred over st in Week 3?",o:["They improve human readability","They reduce interpreter overhead","They prevent ValueError exceptions","They enforce immutable binding"],a:0},
+      {w:3,n:13,q:"Which word appears in Week 3's Python keywords table?",o:["switch","nonlocal","sizeof","extends"],a:1},
+      {w:3,n:14,q:"What is a \"suite\" in Python according to Week 3?",o:["A module containing built-in types","A tuple of immutable keys","Control-structure body code block","A debugger breakpoint sequence"],a:2},
+      {w:3,n:15,q:"Which operator evaluates exponentiation in Python?",o:["^","**","//","*="],a:3},
+      {w:3,n:16,q:"Which division operator was noted in Week 3 as new in Python 2.2?",o:["//","/","%","<>"],a:0},
+      {w:3,n:17,q:"In Week 3's precedence table, which operators are evaluated second?",o:["Parentheses ()","Exponentiation **","Multiplication and division","Addition and subtraction"],a:1},
+      {w:3,n:18,q:"How are multiple ** exponentiation operators evaluated in Week 3?",o:["Left to right sequentially","Innermost pair first","Right to left sequentially","By operand magnitude"],a:2},
+      {w:3,n:19,q:"Among same-level non-nested parentheses in Week 3, evaluation proceeds:",o:["Right to left strictly","By operator arity","From outermost pair inward","Left to right strictly"],a:3},
+      {w:3,n:20,q:"In Week 3's Activity 3 sample solution, which expression yields 16?",o:["2**4","2.*4","2/4","2%-4"],a:0},
+      {w:3,n:21,q:"In Week 3's Activity 3 sample solution, what does -2//4 evaluate to?",o:["0","-1","-2","-0.5"],a:1},
+      {w:3,n:22,q:"Which conversion specifier in Week 3 represents a signed decimal integer?",o:["u","f","d","e"],a:2},
+      {w:3,n:23,q:"Which pair of specifiers in Week 3 denotes scientific notation?",o:["d, u","g, G","x, X","e, E"],a:3},
+      {w:3,n:24,q:"Which operator in Week 3's table is an alternative inequality spelling shown alongside !=?",o:["<>","===","!==","<="],a:0},
+      {w:3,n:25,q:"Which formula converts Fahrenheit (°F) to Celsius (°C) in Activity 4?",o:["(F-32)*9/5","(5/9)*(F-32)","(9/5)*F+32","(F+32)*5/9"],a:1},
+      {w:3,n:26,q:"In Activity 5's solution, what values are assigned to John, Mary, and Adam?",o:["2, 4, 6","3, 6, 5","3, 5, 6","5, 3, 6"],a:2},
+      {w:3,n:27,q:"In Activity 5, which keyword argument prints John, Mary, Adam separated by commas?",o:["end=\",\"","join=\",\"","delim=\",\"","sep=\",\""],a:3},
+      {w:3,n:28,q:"Which textbook and edition is cited on Week 3's Lecture 3 title slide?",o:["Python How to Program, 1/e","Introduction to Computation, 2/e","Core Python Programming, 3/e","Fluent Python, 1/e"],a:0},
+      {w:3,n:29,q:"Which structure is described as built into Python without a separate keyword?",o:["Selection structure","Sequential structure","Repetition structure","Exception structure"],a:1},
+      {w:3,n:30,q:"In Figure 3.1's sequence structure, what is the pseudocode for updating counter?",o:["counter = counter + grade","counter += grade","counter = counter + 1","counter = total / 10"],a:2},
+      {w:3,n:31,q:"In Figure 3.3's single-selection flowchart, what condition triggers print \"Passed\"?",o:["Grade > 60","Grade == 60","Grade <= 60","Grade >= 60"],a:3},
+      {w:3,n:32,q:"In the tomato-price if/elif/else example, what string is assigned when price < 1?",o:["\"That's cheap, buy a lot!\"","\"Okay, buy a few\"","\"Too much, buy some carrots instead\"","\"Buy one tomato today\""],a:0},
+      {w:3,n:33,q:"Which logical operator in Week 3 is unary?",o:["and","not","or","is"],a:1},
+      {w:3,n:34,q:"Which C/Java operator pair is contrasted with Python's and and or in Week 3?",o:["== and !=","<< and >>","&& and ||","& and |"],a:2},
+      {w:3,n:35,q:"What does Week 3 explicitly warn cannot be used in Python like in Java?",o:["+=","**=","%=","++"],a:3},
+      {w:3,n:36,q:"Given e = 5 in Week 3's augmented table, what does e *= 5 assign to e?",o:["25","10","30","5"],a:0},
+      {w:3,n:37,q:"Given f = 6 in Week 3's augmented table, what does f **= 3 assign to f?",o:["18","216","36","1296"],a:1},
+      {w:3,n:38,q:"Given j = 10 in Week 3's augmented table, what does j %= 9 assign to j?",o:["0","9","1","10"],a:2},
+      {w:3,n:39,q:"What happens if a while loop's condition never becomes false?",o:["The interpreter skips the body","A ValueError terminates execution","The loop runs once and exits","An infinite loop hangs the program"],a:3},
+      {w:3,n:40,q:"In Figure 3.8's while flowchart, what body action executes when Product <= 1000 is true?",o:["Product = 2 * product","Product = product + 2","Product = product ** 2","Product = product / 2"],a:0},
+      {w:3,n:41,q:"Counter-controlled repetition is also referred to in Week 3 as:",o:["Sentinel repetition","Definite repetition","Recursive repetition","Conditional repetition"],a:1},
+      {w:3,n:42,q:"In Week 3's class-average pseudocode, how many grades are summed before averaging?",o:["Five grades","Eight grades","Ten grades","Twelve grades"],a:2},
+      {w:3,n:43,q:"Which three types are named as Python's basic sequence data types in Lecture 4?",o:["Lists, sets, and dictionaries","Tuples, files, and booleans","Arrays, hashes, and frames","Strings, lists, and tuples"],a:3},
+      {w:3,n:44,q:"For a sequence c, what expression accesses the ith element in general?",o:["c[i - 1]","c[i + 1]","c[-i]","c[i]"],a:0},
+      {w:3,n:45,q:"In sequence indexing, which expression always accesses the last element?",o:["c[0]","c[-1]","c[len]","c[-0]"],a:1},
+      {w:3,n:46,q:"Which syntax creates an empty string in Week 3?",o:["aString = 0","aString = []","aString = \"\"","aString = {}"],a:2},
+      {w:3,n:47,q:"Which syntax creates a one-element tuple (singleton) according to Week 3?",o:["aSingleton = (1)","aSingleton = [1,]","aSingleton = {1,}","aSingleton = 1,"],a:3},
+      {w:3,n:48,q:"In Week 3's \"Using Tuples\" note, what is the convention for tuples versus lists?",o:["Tuples are heterogeneous; lists are homogeneous","Lists are heterogeneous; tuples are homogeneous","Both must contain only numeric literals","Neither can store strings with integers"],a:0},
+      {w:3,n:49,q:"In Week 3's currentTime script, what formula converts (hour, minute, second) to seconds?",o:["hour * 60 + minute * 60 + second","currentTime[0] * 3600 + currentTime[1] * 60 + currentTime[2]","currentTime[0] * 60 + currentTime[1] * 3600 + currentTime[2]","(hour + minute + second) * 3600"],a:1},
+      {w:3,n:50,q:"In Week 3's slicing script, which expression slices sliceTuple?",o:["sliceTuple(start, end)","sliceTuple{start:end}","sliceTuple[start:end]","sliceTuple<start:end>"],a:2},
+      {w:3,n:51,q:"What constraint applies to Python dictionary keys according to Week 3?",o:["They must be sorted alphabetically","They must be unique integer indices","They must be enclosed in square brackets","They must be immutable values"],a:3},
+      {w:3,n:52,q:"In Week 3's grades dictionary script, which statement deletes \"John\"?",o:["del grades[\"John\"]","grades.pop(\"John\")","grades.remove(\"John\")","grades.clear(\"John\")"],a:0},
+      {w:3,n:53,q:"Which list method inserts item at the end of a list?",o:["extend(item)","append(item)","insert(0, item)","push(item)"],a:1},
+      {w:3,n:54,q:"Which exception does list.index(element) raise when element is absent?",o:["KeyError","IndexError","ValueError","TypeError"],a:2},
+      {w:3,n:55,q:"How does list.pop([index]) behave when called with no arguments?",o:["Removes the first element","Returns None without mutation","Raises ValueError on non-empty lists","Removes and returns the last element"],a:3},
+      {w:3,n:56,q:"Which statement accurately describes list.reverse() in Week 3?",o:["Reverses contents in place","Returns a reversed shallow copy","Sorts items in descending order","Removes duplicate elements first"],a:0},
+      {w:3,n:57,q:"In list.sort([compare-function]), what return value means x should appear after y?",o:["-1","1","0","None"],a:1},
+      {w:3,n:58,q:"In the student poll script, what range is passed to range() to tally ratings?",o:["range(0, 10)","range(1, 10)","range(1, 11)","range(0, 11)"],a:2},
+      {w:3,n:59,q:"Which dictionary method returns a shallow copy of the dictionary?",o:["clone()","items()","update()","copy()"],a:3},
+      {w:3,n:60,q:"What does dict.get(key[, returnValue]) return if key is missing and returnValue is omitted?",o:["None","KeyError","0","False"],a:0},
+      {w:3,n:61,q:"In Week 3's dictionary table, what does has_key(key) return when present?",o:["True","1","key","0"],a:1},
+      {w:3,n:62,q:"What does dict.items() return according to Week 3's method table?",o:["Iterator of dictionary keys","Set of mutable values","List of key-value tuples","Shallow dictionary copy"],a:2},
+      {w:3,n:63,q:"What exception does popitem() raise when called on an empty dictionary?",o:["ValueError","IndexError","LookupError","KeyError"],a:3},
+      {w:3,n:64,q:"How does dict.update(newDictionary) handle keys that already exist?",o:["Overrides existing values","Ignores conflicting keys","Raises a KeyError","Appends values as lists"],a:0},
+      {w:3,n:65,q:"Which dictionary method in Week 3 is similar to get() but can insert a default value?",o:["popitem()","setdefault()","itervalues()","clear()"],a:1},
+      {w:3,n:66,q:"In Week 3's monthsDictionary, which key maps to \"August\"?",o:["7","9","8","10"],a:2},
+      {w:3,n:67,q:"Which escape sequence prints a double quote character inside a string?",o:["\\'","\\\\","\\a","\\\""],a:3},
+      {w:3,n:68,q:"Which escape sequence prints a single quote character inside a string?",o:["\\'","\\\"","\\t","\\b"],a:0},
+      {w:3,n:69,q:"In Week 3's first program listing, what text is passed to print()?",o:["\"Hello, World!\"","\"Welcome to Python!\"","\"Python is fun!\"","\"I'm learning\""],a:1},
+      {w:3,n:70,q:"Which example in Week 3's core data types table represents a dictionary literal?",o:["(1, 'spam', 4, 'U')","[1, [2, 'three'], 4]","{'food': 'spam', 'taste': 'yum'}","set('abc')"],a:2},
+      {w:3,n:71,q:"Which example in Week 3's core data types table represents a file object creation?",o:["open('eggs', 'w')","read('eggs', 'r')","file('eggs', 'a')","myfile = open('eggs', 'r')"],a:3},
+      {w:3,n:72,q:"In Week 3's naming convention, what is the minimum length of an identifier?",o:["One character","Two characters","Three characters","Zero characters"],a:0},
+      {w:3,n:73,q:"Which keyword from Week 3's list is used for exception handling?",o:["catch","finally","rescue","throw"],a:1},
+      {w:3,n:74,q:"Which operator in Week 3's arithmetic table corresponds to algebraic x^y?",o:["x^y","x*y","x**y","x // y"],a:2},
+      {w:3,n:75,q:"In Week 3's precedence table, which operators are evaluated last?",o:["Parentheses ()","Exponentiation **","*, /, //, %","+ and -"],a:3},
+      {w:3,n:76,q:"Which conversion specifier in Week 3 formats an unsigned decimal integer?",o:["u","d","o","g"],a:0},
+      {w:3,n:77,q:"Which comparison in Week 3 means \"x is greater than or equal to y\"?",o:["x > y","x >= y","x <= y","x == y"],a:1},
+      {w:3,n:78,q:"In Week 3's if/elif/else example, what is assigned when price is 2.5?",o:["\"That's cheap, buy a lot!\"","\"Too much, buy some carrots instead\"","\"Okay, buy a few\"","None"],a:2},
+      {w:3,n:79,q:"In Week 3's logical-operator examples, which variable increments when gender == \"female\" and age >= 65?",o:["strangevalues","total","counter","seniorfemales"],a:3},
+      {w:3,n:80,q:"Given c = 3 in Week 3's augmented table, what does c += 7 assign to c?",o:["10","21","4","7"],a:0},
+      {w:3,n:81,q:"Given d = 4 in Week 3's augmented table, what does d -= 3 assign to d?",o:["7","1","12","4"],a:1},
+      {w:3,n:82,q:"Given i = 9 in Week 3's augmented table, what does i /= 3 assign to i?",o:["27","6","3","12"],a:2},
+      {w:3,n:83,q:"In Week 3's pass examples, what comment follows if a > 5 and c <= 5:?",o:["# check bounds","# handle error","# exit loop","# figure out what to do later"],a:3},
+      {w:3,n:84,q:"In counter-controlled repetition, what must happen to the counter inside the loop?",o:["Incremented or decremented","Reset to zero each pass","Cast to a floating string","Deleted before condition check"],a:0},
+      {w:3,n:85,q:"In Week 3's sequence diagram, what value is stored at index c[-1]?",o:["-45","78","6453","0"],a:1},
+      {w:3,n:86,q:"Which statement creates an empty list in Week 3?",o:["aList = 0","aList = {}","aList = []","aList = \"\""],a:2},
+      {w:3,n:87,q:"In Week 3's list script, which index is assigned -100 during modification?",o:["alist[-1]","alist[-3]","alist[1]","aList[0]"],a:3},
+      {w:3,n:88,q:"Which list method inserts elements of newList at the end of a list?",o:["extend(newList)","append(newList)","insert(newList)","update(newList)"],a:0},
+      {w:3,n:89,q:"Which list method removes the first occurrence of element or raises ValueError?",o:["pop(element)","remove(element)","del(element)","discard(element)"],a:1},
+      {w:3,n:90,q:"Which list method returns the count of element occurrences?",o:["index(element)","len(element)","count(element)","items(element)"],a:2},
+      {w:3,n:91,q:"In list.sort([compare-function]), what return value means x comes before y?",o:["1","0","2","-1"],a:3},
+      {w:3,n:92,q:"What does dict.clear() do according to Week 3's method table?",o:["Deletes all items","Resets keys to None","Removes last key only","Freezes dictionary keys"],a:0},
+      {w:3,n:93,q:"What does dict.keys() return in Week 3's method table?",o:["Iterator of values","List of keys","Tuple of pairs","Boolean indicator"],a:1},
+      {w:3,n:94,q:"What does dict.values() return in Week 3's method table?",o:["Set of keys","Tuple of items","List of values","Shallow copy"],a:2},
+      {w:3,n:95,q:"In Week 3's grades dictionary, what value replaces \"Steve\"'s initial 76?",o:["87","89","93","90"],a:3},
+      {w:3,n:96,q:"In Week 3's grades dictionary, what entry is added after initial creation?",o:["\"Michael\": 93","\"Laura\": 92","\"Edwin\": 89","\"John\": 87"],a:0},
+      {w:3,n:97,q:"Which operator in Week 3's if/else flowchart separates Passed from Failed?",o:["Grade == 60","Grade >= 60","Grade > 60","Grade != 60"],a:1},
+      {w:3,n:98,q:"In Week 3's Activity 3 expected output, which value corresponds to 2//4?",o:["0.5","1","0","2"],a:2},
+      {w:3,n:99,q:"In Week 3's Activity 3 expected output, which value corresponds to 2.*4?",o:["16.0","2","8","8.0"],a:3},
+      {w:3,n:100,q:"Which keyword in Week 3's if/elif/else flowchart handles the fallback branch?",o:["else","elif","pass","default"],a:0},
+
+      // WEEK 4 (Q1-Q100)
+      {w:4,n:1,q:"Which instructor name appears on the opening slide of Week 4?",o:["Dr. Adeyemi","Dr. Alabi","Dr. Balogun","Dr. Okafor"],a:1},
+      {w:4,n:2,q:"Which built-in Python category contains frozenset in Week 4's table?",o:["Sequence Types","Mapping Type","Set Types","Binary Types"],a:2},
+      {w:4,n:3,q:"Which built-in Python category contains memoryview in Week 4's table?",o:["Text Type","Sequence Types","Set Types","Binary Types"],a:3},
+      {w:4,n:4,q:"Which built-in Python category contains range in Week 4's table?",o:["Sequence Types","Numeric Types","Mapping Type","Boolean Type"],a:0},
+      {w:4,n:5,q:"Which mechanism does Week 4 state Python uses for multiline comments?",o:["/* ... */ block delimiters","Repeated # lines or unassigned triple quotes","rem header directives","\"\"\" docstrings bound to __doc__"],a:1},
+      {w:4,n:6,q:"In Week 4's print() end-parameter example, what value is passed to end?",o:["\"\\n\"","\"\\t\"","\" \"","\"\""],a:2},
+      {w:4,n:7,q:"Which statement is valid for printing text alongside a number in Week 4?",o:["print(\"I am\" + 35 + \"years old.\")","print(\"I am\" % 35 % \"years old.\")","print(\"I am\": 35: \"years old.\")","print(\"I am\", 35, \"years old.\")"],a:3},
+      {w:4,n:8,q:"What happens when x = 4 is followed by x = \"Sally\" in Python?",o:["x rebinds from int to str","Python raises a TypeError","x remains int with value 4","Python creates a read-only copy"],a:0},
+      {w:4,n:9,q:"Which type() output corresponds to x = 5 in Week 4?",o:["<class 'num'>","<class 'int'>","<class 'float'>","<class 'object'>"],a:1},
+      {w:4,n:10,q:"In Week 4's case-sensitivity example, how do a = 4 and A = \"Sally\" behave?",o:["A overwrites a in memory","Python raises a NameError","Both exist as distinct variables","a casts automatically to str"],a:2},
+      {w:4,n:11,q:"Which variable name is illegal according to Week 4's rules?",o:["_my_var","myvar2","MYVAR","2myvar"],a:3},
+      {w:4,n:12,q:"Which naming convention capitalizes every word, including the first?",o:["Pascal Case","Camel Case","Snake Case","Kebab Case"],a:0},
+      {w:4,n:13,q:"Which naming convention separates words using underscores?",o:["Camel Case","Snake Case","Pascal Case","Title Case"],a:1},
+      {w:4,n:14,q:"Which statement unpacks fruits = [\"apple\", \"banana\", \"cherry\"] in Week 4?",o:["fruits = x, y, z","unpack(fruits, x, y, z)","x, y, z = fruits","[x, y, z] << fruits"],a:2},
+      {w:4,n:15,q:"What happens when executing print(5 + \"John\") in Week 4's example?",o:["Prints 5John","Prints John5","Converts 5 to str","Raises TypeError"],a:3},
+      {w:4,n:16,q:"Why does Week 4 recommend commas over + for printing mixed variables?",o:["Commas handle different data types cleanly","Commas suppress spaces automatically","Commas evaluate arithmetic expressions first","Commas mutate global variables in place"],a:0},
+      {w:4,n:17,q:"Where are global variables created according to Week 4?",o:["Inside def blocks with global","Outside of any function","Inside module __init__ files","Within try suites only"],a:1},
+      {w:4,n:18,q:"When a local variable inside a function shares a global variable's name without global, what happens?",o:["The global value is overwritten","Python raises UnboundLocalError","The global variable stays unchanged","Both share one mutable reference"],a:2},
+      {w:4,n:19,q:"Which keyword lets a function modify an existing global variable?",o:["nonlocal","extern","static","global"],a:3},
+      {w:4,n:20,q:"In Week 4's Exercise? snippet (x = 'awesome', local x = 'fantastic'), what prints?",o:["Python is awesome","Python is fantastic","Python is None","TypeError"],a:0},
+      {w:4,n:21,q:"Which constructor creates a dictionary from keyword arguments in Week 4?",o:["map(name=\"John\", age=36)","dict(name=\"John\", age=36)","hash(name=\"John\", age=36)","pair(name=\"John\", age=36)"],a:1},
+      {w:4,n:22,q:"Which numeric type literal uses j for the imaginary component in Week 4?",o:["float","decimal","complex","fraction"],a:2},
+      {w:4,n:23,q:"How does int(2.8) convert the float literal in Week 4's casting rules?",o:["Rounds to nearest even integer","Rounds up to 3","Raises ValueError","Removes decimals, yielding 2"],a:3},
+      {w:4,n:24,q:"In Week 4's type-conversion script, what is float(1)?",o:["1.0","1","(1+0j)","'1.0'"],a:0},
+      {w:4,n:25,q:"In Week 4's type-conversion script, what is complex(1)?",o:["1+1j","(1+0j)","1.0+0j","0+1j"],a:1},
+      {w:4,n:26,q:"What is the scientific-notation value 35e3 classified as in Week 4?",o:["int","complex","float","str"],a:2},
+      {w:4,n:27,q:"According to Week 4, how does Python represent a single character?",o:["As a char primitive","As a bytes object","As a memoryview slice","As a str of length 1"],a:3},
+      {w:4,n:28,q:"Given a = \"Hello, World!\", what does a[1] return?",o:["e","H","o","W"],a:0},
+      {w:4,n:29,q:"Given a = \"Hello, World!\", what does a[7] return?",o:["o","W","r","d"],a:1},
+      {w:4,n:30,q:"Which loop prints each letter of \"banana\" on its own line in Week 4?",o:["while x in \"banana\":","for i in \"banana\":","for x in \"banana\":","each x of \"banana\":"],a:2},
+      {w:4,n:31,q:"What does len(\"Hello, World!\") return in Week 4?",o:["11","12","14","13"],a:3},
+      {w:4,n:32,q:"Which operator tests whether \"free\" appears inside txt?",o:["in","has","contains","exists"],a:0},
+      {w:4,n:33,q:"Which operator tests whether \"expensive\" is absent from txt?",o:["not","not in","excludes","is not"],a:1},
+      {w:4,n:34,q:"Which string method returns an uppercase copy of a?",o:["toUpper()","capitalize()","upper()","casefold()"],a:2},
+      {w:4,n:35,q:"What does \"Hello, World!\".replace(\"H\", \"J\") return in Week 4?",o:["Hello, Jorld!","Jello, Jorld!","Jorld, Hello!","Jello, World!"],a:3},
+      {w:4,n:36,q:"Which operator concatenates strings a and b in Week 4?",o:["+","&",".","*"],a:0},
+      {w:4,n:37,q:"In which Python version were f-strings introduced according to Week 4?",o:["Python 3.0","Python 3.6","Python 3.8","Python 2.7"],a:1},
+      {w:4,n:38,q:"What formatting specifier inside {price:.2f} prints 59 as 59.00?",o:["Fixed-point zero decimals","Scientific two decimals","Fixed-point two decimals","General two digits"],a:2},
+      {w:4,n:39,q:"Which variable name is illegal because of a hyphen in Week 4?",o:["_my_var","myvar2","my_var","my-var"],a:3},
+      {w:4,n:40,q:"Which variable name is illegal because of whitespace in Week 4?",o:["my var","my_var","myVar","MYVAR"],a:0},
+      {w:4,n:41,q:"Which Multi Words technique starts every word except the first with a capital letter?",o:["Pascal Case","Camel Case","Snake Case","Upper Case"],a:1},
+      {w:4,n:42,q:"In Week 4's Many Values to Multiple Variables example, what is assigned to z?",o:["\"Orange\"","\"Banana\"","\"Cherry\"","\"Apple\""],a:2},
+      {w:4,n:43,q:"In Week 4's One Value to Multiple Variables example, what does x = y = z = \"Orange\" do?",o:["Copies by reference into a list","Creates a tuple of three oranges","Unpacks three separate strings","Binds all three names to \"Orange\""],a:3},
+      {w:4,n:44,q:"In Week 4's global example, what value does x have after myfunc() runs?",o:["\"fantastic\"","\"awesome\"","None","\"\""],a:0},
+      {w:4,n:45,q:"Which statement accurately describes float() casting in Week 4?",o:["Accepts only float literals","Accepts int, float, or numeric strings","Truncates decimals like int()","Returns complex numbers for integers"],a:1},
+      {w:4,n:46,q:"In Week 4's Casting Example 3, what does str(3.0) output?",o:["3","3.00","3.0","'3'"],a:2},
+      {w:4,n:47,q:"Which expression in Week 4's Casting Example 3 produces s1?",o:["str(1)","int(\"s1\")","float(\"s1\")","str(\"s1\")"],a:3},
+      {w:4,n:48,q:"What does \"Hello, World!\".lower() return in Week 4?",o:["hello, world!","HELLO, WORLD!","Hello, world!","hello, World!"],a:0},
+      {w:4,n:49,q:"Which string concatenation expression in Week 4 yields \"Hello World\"?",o:["a + b","a + \" \" + b","a, \" \", b","a * \" \" * b"],a:1},
+      {w:4,n:50,q:"Which f-string matches age = 36 in Week 4's example?",o:["f\"My name is John, I am age\"","f'My name is John, I am (age)'","f\"My name is John, I am {age}\"","f\"My name is John, I am [age]\""],a:2},
+      {w:4,n:51,q:"Which built-in function returns the class/type of an object in Week 4?",o:["typeof()","kind()","classof()","type()"],a:3},
+      {w:4,n:52,q:"In Week 4's Built-in Data Types table, which type is a Mapping Type?",o:["dict","set","tuple","range"],a:0},
+      {w:4,n:53,q:"In Week 4's Setting the Specific Data Type table, what does range(6) construct?",o:["A list [0, 1, 2, 3, 4, 5]","A range object","A tuple (1, 2, 3, 4, 5, 6)","A set {0..6}"],a:1},
+      {w:4,n:54,q:"In Week 4's EXAMPLE OF LIST, what does list((\"apple\", \"banana\", \"cherry\")) return?",o:["('apple', 'banana', 'cherry')","{'apple', 'banana', 'cherry'}","['apple', 'banana', 'cherry']","\"apple banana cherry\""],a:2},
+      {w:4,n:55,q:"Which statement about int in Python is true according to Week 4?",o:["Limited to 32-bit signed integers","Limited to 64-bit unsigned values","Cannot represent negative numbers","Whole number of unlimited length"],a:3},
+      {w:4,n:56,q:"Which example is listed under Float scientific notation in Week 4?",o:["35e3","35^3","35x10^3","35f3"],a:0},
+      {w:4,n:57,q:"Which example is listed under Complex in Week 4?",o:["3+5i","-5j","5k","3-5q"],a:1},
+      {w:4,n:58,q:"In Week 4's Type Conversion example, what is int(2.8)?",o:["3","2.0","2","2.8"],a:2},
+      {w:4,n:59,q:"Which character index gives W in a = \"Hello, World!\" in Week 4?",o:["a[5]","a[6]","a[8]","a[7]"],a:3},
+      {w:4,n:60,q:"In Week 4's Check String if example, what prints when \"free\" is in txt?",o:["Yes, 'free' is present.","True","Found free in txt","No, 'free' is NOT present."],a:0},
+      {w:4,n:61,q:"In Week 4's Check if NOT if example, what prints when \"expensive\" is absent?",o:["True","No, 'expensive' is NOT present.","Missing expensive","Yes, 'expensive' is present."],a:1},
+      {w:4,n:62,q:"What does a = \"Hello\" + \"World\" produce without a space separator?",o:["Hello World","Hello_World","HelloWorld","Hello-World"],a:2},
+      {w:4,n:63,q:"In Week 4's Placeholders and Modifiers, what does price = 59 print with {price:.2f}?",o:["59","59.0","59.2f","59.00"],a:3},
+      {w:4,n:64,q:"Which Python capability is listed in both Week 2 and Week 4's opening slides?",o:["Server-side web development","Direct GPU shader compilation","Static memory manual freeing","Hardware BIOS flashing"],a:0},
+      {w:4,n:65,q:"Which rule about variable names is explicitly stated under Variable Names in Week 4?",o:["May begin with digits if followed by _","Cannot be any Python keyword","Are case-insensitive on Linux","Must contain at least two letters"],a:1},
+      {w:4,n:66,q:"Which output statement uses + on numbers as addition in Week 4?",o:["print(\"5\" + \"10\")","print(x, y)","print(x + y)","print(f\"{x}{y}\")"],a:2},
+      {w:4,n:67,q:"Which built-in type is listed under Boolean Type in Week 4?",o:["bit","flag","logic","bool"],a:3},
+      {w:4,n:68,q:"Which built-in type is listed under Text Type in Week 4?",o:["str","text","char","string"],a:0},
+      {w:4,n:69,q:"In Week 4's Setting the Specific Data Type, what does float(20.5) construct?",o:["An int","A float","A complex","A str"],a:1},
+      {w:4,n:70,q:"In Week 4's Setting the Specific Data Type, what does complex(1j) construct?",o:["A float","A tuple","A complex","A range"],a:2},
+      {w:4,n:71,q:"Which statement about type() is shown in Week 4's Getting the Data Type slide?",o:["Mutates the variable into its class","Prints only the numeric value","Returns a str without angle brackets","Reveals the object's data type"],a:3},
+      {w:4,n:72,q:"Which example in Week 4 demonstrates int casting of a string literal?",o:["int(\"3\")","float(\"3\")","str(3)","complex(\"3\")"],a:0},
+      {w:4,n:73,q:"Which example in Week 4 demonstrates float casting of a decimal string?",o:["int(\"4.2\")","float(\"4.2\")","str(4.2)","complex(\"4.2\")"],a:1},
+      {w:4,n:74,q:"Which example in Week 4 demonstrates str casting of an integer?",o:["int(2)","float(2)","str(2)","bool(2)"],a:2},
+      {w:4,n:75,q:"Which operator accesses individual characters of a string in Week 4?",o:["Parentheses ()","Braces {}","Angle brackets <>","Square brackets []"],a:3},
+      {w:4,n:76,q:"Which statement is true about print(2 * 5) in Week 4's Print Numbers slide?",o:["Performs multiplication inside print()","Raises TypeError for integer literals","Concatenates \"2\" twice into \"22\"","Requires quotes around 2 * 5"],a:0},
+      {w:4,n:77,q:"Which statement is true about print(3 + 3) in Week 4?",o:["Prints 33","Prints 6","Prints 3 + 3","Raises SyntaxError"],a:1},
+      {w:4,n:78,q:"Which variable declaration rule applies to myVar = \"John\" in Week 4?",o:["Illegal due to mixed capitalization","Treated identically to myvar","Legal variable name","Reserved for class constants"],a:2},
+      {w:4,n:79,q:"Which variable declaration rule applies to _my_var = \"John\" in Week 4?",o:["Illegal because underscores cannot lead","Reserved strictly for private modules","Converted into a tuple automatically","Legal variable name"],a:3},
+      {w:4,n:80,q:"Which method in Week 4 converts a string to lowercase?",o:["lower()","downcase()","to_lower()","min()"],a:0},
+      {w:4,n:81,q:"Which method in Week 4 replaces a substring with another string?",o:["swap()","replace()","substitute()","change()"],a:1},
+      {w:4,n:82,q:"Which formatting feature is described as preferred in Week 4?",o:["% old-style formatting",".format() chaining","f-strings","zfill() padding"],a:2},
+      {w:4,n:83,q:"In Week 4's Placeholders and Modifiers, what can appear inside {}?",o:["Only bare variable names","Only numeric literals","Only .2f modifiers","Variables, operations, functions, modifiers"],a:3},
+      {w:4,n:84,q:"Which example shows x = \"John\" and x = 'John' equivalence in Week 4?",o:["Single and double quotes declare strings","Single quotes create bytes objects","Double quotes forbid spaces","Single quotes require escaping"],a:0},
+      {w:4,n:85,q:"Which statement about Python variables is emphasized in Week 4's Variables slide?",o:["Types must be pre-declared in headers","Types can change after assignment","Variables cannot store strings","Assignment requires var"],a:1},
+      {w:4,n:86,q:"Which comment use case is explicitly listed in Week 4's Comments slide?",o:["Generating API documentation HTML","Encrypting sensitive strings","Preventing execution during testing","Enforcing indentation depth"],a:2},
+      {w:4,n:87,q:"Which statement is true about print(\"Hello World!\", end=\" \") in Week 4?",o:["Forces a blank line after output","Replaces spaces with tabs","Raises TypeError in Python 3","Keeps subsequent output on one line"],a:3},
+      {w:4,n:88,q:"In Week 4's Variables casting example, what does str(3) produce?",o:["'3'","3","3.0","True"],a:0},
+      {w:4,n:89,q:"In Week 4's Variables casting example, what does int(3) produce?",o:["'3'","3","3.0","3j"],a:1},
+      {w:4,n:90,q:"In Week 4's Variables casting example, what does float(3) produce?",o:["'3.0'","3","3.0","3.3"],a:2},
+      {w:4,n:91,q:"Which built-in set type is listed alongside set in Week 4?",o:["multiset","dictset","orderedset","frozenset"],a:3},
+      {w:4,n:92,q:"Which built-in binary type is listed alongside bytes and bytearray in Week 4?",o:["memoryview","bitarray","rawbytes","bytebuffer"],a:0},
+      {w:4,n:93,q:"Which example in Week 4's Float slide has a negative decimal value?",o:["1.10","-35.59","1.0","12E4"],a:1},
+      {w:4,n:94,q:"Which example in Week 4's Float scientific-notation slide has a negative exponent?",o:["35e3","12E4","-87.7e100","1.0e-2"],a:2},
+      {w:4,n:95,q:"In Week 4's Complex slide, which variable equals 3+5j?",o:["y","z","w","x"],a:3},
+      {w:4,n:96,q:"Which statement in Week 4's Type Conversion slide prints <class 'int'> for b?",o:["print(type(b))","print(class(b))","print(typeof(b))","print(b.__type__)"],a:0},
+      {w:4,n:97,q:"Which statement is true about a = \"Hello, World!\" in Week 4's Strings slides?",o:["Strings are mutable arrays of bytes","Strings are arrays of Unicode characters","Strings forbid indexing with brackets","Strings start at index 1"],a:1},
+      {w:4,n:98,q:"Which print() call in Week 4 displays e from a = \"Hello, World!\"?",o:["print(a[0])","print(a[5])","print(a[1])","print(a[7])"],a:2},
+      {w:4,n:99,q:"Which check evaluates to True for txt = \"The best things in life are free!\"?",o:["\"expensive\" in txt","\"free\" not in txt","\"best\" not in txt","\"free\" in txt"],a:3},
+      {w:4,n:100,q:"Which phrase summarizes Week 4's String Format guidance for mixing text and numbers?",o:["Use f-strings or format()","Cast every string to int","Concatenate with + always","Omit quotes around numbers"],a:0},
+
+      // WEEK 5 (Q1-Q100)
+      {w:5,n:1,q:"In Week 5's Placeholders and Modifiers math example, what does 20 * 59 output?",o:["118","1180","1180.0","1080"],a:1},
+      {w:5,n:2,q:"What return type does str.split(separator) produce in Week 5?",o:["A tuple of substrings","A set of substrings","A list of substrings","A dictionary of tokens"],a:2},
+      {w:5,n:3,q:"Given a = \"Hello, World!\", what does a.split(\",\") return?",o:["['Hello World!']","('Hello', 'World!')","['Hello', ', World!']","['Hello', ' World!']"],a:3},
+      {w:5,n:4,q:"Which character acts as the escape character in Python strings according to Week 5?",o:["Backslash \\","Forward slash /","Caret ^","Tilde ~"],a:0},
+      {w:5,n:5,q:"What exception occurs when placing unescaped double quotes inside a double-quoted string?",o:["TypeError","SyntaxError","ValueError","NameError"],a:1},
+      {w:5,n:6,q:"Which escaped string correctly embeds \"Vikings\" inside double quotes in Week 5?",o:["\"We are the so-called 'Vikings' from the north.\"","\"We are the so-called (Vikings) from the north.\"","\"We are the so-called \\\"Vikings\\\" from the north.\"","\"We are the so-called \\\\Vikings\\\\ from the north.\""],a:2},
+      {w:5,n:7,q:"In Week 5's escape-character table, what does \\f represent?",o:["File flush","Frame feed","Full tab","Form feed"],a:3},
+      {w:5,n:8,q:"In Week 5's escape-character table, which code denotes a hexadecimal value?",o:["\\xhh","\\hXX","0xhh","\\uhhhh"],a:0},
+      {w:5,n:9,q:"In Week 5's escape-character table, which code denotes an octal value?",o:["\\o","\\ooo","/o","\\q"],a:1},
+      {w:5,n:10,q:"Given a = 200 and b = 33, what does Week 5's if b > a: snippet print?",o:["b is greater than a","False","b is not greater than a","True"],a:2},
+      {w:5,n:11,q:"Which built-in function evaluates an arbitrary value into True or False?",o:["isbool()","truth()","check()","bool()"],a:3},
+      {w:5,n:12,q:"What does bool(\"Hello\") return in Week 5?",o:["True","False","None","1"],a:0},
+      {w:5,n:13,q:"According to Week 5's Most Values are True slide, which numbers evaluate to False?",o:["All negative numbers","Only 0","All floats with .0","Only NaN"],a:1},
+      {w:5,n:14,q:"Which value is NOT listed as falsy on Week 5's Some Values are False slide?",o:["None","\"\"","\"False\"","()"],a:2},
+      {w:5,n:15,q:"Which literal appears in Week 5's falsy list alongside bool(())?",o:["bool([0])","bool(\" \")","bool(1)","bool([])"],a:3},
+      {w:5,n:16,q:"In Week 5's Functions can Return a Boolean example, what prints?",o:["True","myFunction","1","None"],a:0},
+      {w:5,n:17,q:"Which built-in function checks whether an object belongs to a specified data type?",o:["oftype()","isinstance()","hastyped()","issubclass()"],a:1},
+      {w:5,n:18,q:"Given x = 200, what does isinstance(x, int) return?",o:["200","False","True","TypeError"],a:2},
+      {w:5,n:19,q:"Given x = 200.90, what does isinstance(x, int) return?",o:["True","200","ValueError","False"],a:3},
+      {w:5,n:20,q:"Which comparison in Week 5's Boolean Values example evaluates to True?",o:["10 > 9","10 == 9","10 < 9","9 > 10"],a:0},
+      {w:5,n:21,q:"Which comparison in Week 5's Boolean Values example is False?",o:["10 != 9","10 == 9","9 < 10","200 > 33"],a:1},
+      {w:5,n:22,q:"Which statement about collections in Most Values are True is accurate?",o:["Only tuples with integers are True","Sets are always False when unindexed","Non-empty lists, tuples, sets, and dicts are True","Empty dictionaries evaluate to True"],a:2},
+      {w:5,n:23,q:"What is the difference between txt = f\"The price is {20 * 59} dollars\" and {price:.2f}?",o:["{20 * 59} suppresses spaces automatically","{price:.2f} rejects integer variables","{20 * 59} requires format() chaining","{price:.2f} applies fixed two-decimal formatting"],a:3},
+      {w:5,n:24,q:"Which operator in Week 5's String Format error traceback caused TypeError?",o:["+ combining str and int","f prefix before quotes",", inside print()",": inside {}"],a:0},
+      {w:5,n:25,q:"Which two formatting approaches are named to fix str + int concatenation errors?",o:["split() and replace()","f-strings and format()","lower() and upper()","bool() and isinstance()"],a:1},
+      {w:5,n:26,q:"Which escape sequence in Week 5 represents Carriage Return?",o:["\\n","\\t","\\r","\\b"],a:2},
+      {w:5,n:27,q:"Which escape sequence in Week 5 represents Backspace?",o:["\\n","\\f","\\r","\\b"],a:3},
+      {w:5,n:28,q:"Which escape sequence in Week 5 represents Tab?",o:["\\t","\\n","\\v","\\a"],a:0},
+      {w:5,n:29,q:"Which escape sequence in Week 5 represents Backslash?",o:["\\/","\\\\","\\'","\\\""],a:1},
+      {w:5,n:30,q:"Which variable pair is evaluated with bool() on Week 5's two-variable slide?",o:["x = \"True\", y = 1","x = \"\", y = 0","x = \"Hello\", y = 15","x = \"None\", y = False"],a:2},
+      {w:5,n:31,q:"Which statement about bool(False) and bool(None) in Week 5 is true?",o:["Both return True","bool(False) is True; bool(None) is False","bool(False) is False; bool(None) is True","Both return False"],a:3},
+      {w:5,n:32,q:"Which statement about def myFunction(): return True is true in Week 5?",o:["Calling myFunction() returns True","Functions cannot return Boolean values","return must be followed by bool()","print(myFunction) prints True"],a:0},
+      {w:5,n:33,q:"Which string literal in Week 5's Split String example is split on \",\"?",o:["\"Hello World!\"","\"Hello, World!\"","\"Hello; World!\"","\"Hello: World!\""],a:1},
+      {w:5,n:34,q:"Why did txt = \"We are the so-called \"Vikings\" from the north.\" fail in Week 5?",o:["Strings cannot exceed 40 characters","Vikings was treated as a keyword","Unescaped inner double quotes broke syntax","Escape characters are disallowed in txt"],a:2},
+      {w:5,n:35,q:"What does f\"My name is John, I am {age}\" produce when age = 36?",o:["My name is John, I am {age}","My name is John, I am 36.0","Traceback (most recent call last):","My name is John, I am 36"],a:3},
+      {w:5,n:36,q:"In Week 5's Placeholders and Modifiers, what follows the colon in a modifier?",o:["Legal formatting type such as .2f","Variable name for reassignment","Boolean comparison operator","Escape character sequence"],a:0},
+      {w:5,n:37,q:"Which value is evaluated by bool(15) in Week 5?",o:["False","True","15","None"],a:1},
+      {w:5,n:38,q:"Which value is evaluated by bool(\"Hello\") in Week 5?",o:["False","None","True","Error"],a:2},
+      {w:5,n:39,q:"In Week 5's isinstance() checks, which check returns False?",o:["isinstance(200, int)","isinstance(1, int)","isinstance(\"abc\", str)","isinstance(200.90, int)"],a:3},
+      {w:5,n:40,q:"Which of the following is a valid isinstance() call shown in Week 5?",o:["isinstance(x, int)","isinstance(int, x)","isinstance(x == int)","is_instance(x, int)"],a:0},
+      {w:5,n:41,q:"Which statement about bool(0) in Week 5 is accurate?",o:["Returns True because 0 is a number","Returns False because 0 is falsy","Raises ZeroDivisionError","Returns None"],a:1},
+      {w:5,n:42,q:"Which statement about bool(\"\") in Week 5 is accurate?",o:["Returns True for string literals","Raises ValueError","Returns False because it is empty","Returns 1"],a:2},
+      {w:5,n:43,q:"Which statement about bool({}) in Week 5 is accurate?",o:["Returns True for mapping objects","Returns None","Raises KeyError","Returns False because it is empty"],a:3},
+      {w:5,n:44,q:"Which output matches bool([\"apple\", \"cherry\", \"banana\"]) in Week 5?",o:["True","False","3","None"],a:0},
+      {w:5,n:45,q:"Which output matches bool(\"abc\") in Week 5?",o:["False","True","3","\"\""],a:1},
+      {w:5,n:46,q:"Which output matches bool(123) in Week 5?",o:["False","123","True","None"],a:2},
+      {w:5,n:47,q:"Which file name appears in Week 5's String Format error traceback?",o:["string_error.py","format_demo.py","demo_format.py","demo_string_format_error.py"],a:3},
+      {w:5,n:48,q:"Which file name appears in Week 5's Escape Character error traceback?",o:["demo_string_escape_error.py","escape_demo.py","vikings_error.py","syntax_demo.py"],a:0},
+      {w:5,n:49,q:"Which text is printed by txt = f\"The price is {20 * 59} dollars\"?",o:["The price is 1180.00 dollars","The price is 1180 dollars","The price is 20 * 59 dollars","The price is 1080 dollars"],a:1},
+      {w:5,n:50,q:"Which text is printed by txt = f\"The price is {price:.2f} dollars\" when price = 59?",o:["The price is 59 dollars","The price is 59.0 dollars","The price is 59.00 dollars","The price is 59.20 dollars"],a:2},
+      {w:5,n:51,q:"Which escape code in Week 5 represents Single Quote?",o:["\\\"","\\\\","\\n","\\'"],a:3},
+      {w:5,n:52,q:"Which escape code in Week 5 represents New Line?",o:["\\n","\\r","\\t","\\f"],a:0},
+      {w:5,n:53,q:"Which print() output corresponds to print(10 < 9) in Week 5?",o:["True","False","None","1"],a:1},
+      {w:5,n:54,q:"Which print() output corresponds to print(10 == 9) in Week 5?",o:["True","10","False","9"],a:2},
+      {w:5,n:55,q:"Which print() output corresponds to print(10 > 9) in Week 5?",o:["False","9","None","True"],a:3},
+      {w:5,n:56,q:"Which statement about isinstance() in Week 5 is accurate?",o:["Determines if an object matches a type","Converts floats into integers","Lists all built-in classes","Evaluates equality of two strings"],a:0},
+      {w:5,n:57,q:"Which statement about split() in Week 5 is accurate?",o:["Joins list items with a separator","Splits text into list substrings","Removes leading spaces only","Counts separator occurrences"],a:1},
+      {w:5,n:58,q:"Which statement about F-Strings in Week 5 is accurate?",o:["Added in Python 2.7 as default","Require % tuples for arguments","Use f prefix and {} placeholders","Disallow expressions inside braces"],a:2},
+      {w:5,n:59,q:"Which statement about String Format in Week 5 is accurate?",o:["+ always coerces int to str","Commas fail on mixed types","print() forbids numeric values","+ raises TypeError on str + int"],a:3},
+      {w:5,n:60,q:"Which condition controls the if/else branch in Week 5's Boolean Values example?",o:["b > a","a > b","a == b","b >= a"],a:0},
+      {w:5,n:61,q:"In Week 5's Boolean Values if/else example, what are a and b?",o:["a = 33, b = 200","a = 200, b = 33","a = 100, b = 100","a = 10, b = 9"],a:1},
+      {w:5,n:62,q:"What does isinstance(x, int) output when x = 200?",o:["200","int","True","False"],a:2},
+      {w:5,n:63,q:"What does isinstance(x, int) output when x = 200.90?",o:["200.9","float","True","False"],a:3},
+      {w:5,n:64,q:"Which statement in Week 5's Boolean Values section confirms function returns?",o:["Functions can return a Boolean","Functions return None only","return cannot precede True","Booleans require global variables"],a:0},
+      {w:5,n:65,q:"Which of the following is NOT one of Week 5's escape-character table entries?",o:["\\n","\\q","\\t","\\b"],a:1},
+      {w:5,n:66,q:"Which character introduces a formatting modifier inside an f-string placeholder?",o:["Semicolon ;","Comma ,","Colon :","Period ."],a:2},
+      {w:5,n:67,q:"Which result is shown for a.split(\",\") when a = \"Hello, World!\"?",o:["['Hello', 'World!\"]","['Hello,', 'World!']","('Hello', 'World!')","['Hello', ' World!']"],a:3},
+      {w:5,n:68,q:"Which statement about bool() in Week 5 is FALSE?",o:["bool(\"Hello\") returns True","bool(0) returns True","bool(None) returns False","bool(\"\") returns False"],a:1},
+      {w:5,n:69,q:"Which statement about bool() in Week 5 is TRUE?",o:["bool(15) returns False","bool(()) returns True","bool({}) returns False","bool(False) returns True"],a:2},
+      {w:5,n:70,q:"Which example in Week 5 demonstrates an illegal unescaped quote?",o:["txt = \"We are the so-called \\\"Vikings\\\" from the north.\"","print(\"Hello, World!\")","txt = f\"My name is John, I am {age}\"","txt = \"We are the so-called \"Vikings\" from the north.\""],a:3},
+      {w:5,n:71,q:"Which example in Week 5 demonstrates a valid escaped quote?",o:["txt = \"We are the so-called \\\"Vikings\\\" from the north.\"","txt = \"We are the so-called \"Vikings\" from the north.\"","txt = \"We are the so-called 'Vikings\" from the north.\"","txt = 'We are the so-called \"Vikings\" from the north.'"],a:0},
+      {w:5,n:72,q:"What does bool(x) return when x = \"Hello\" in Week 5?",o:["False","True","None","5"],a:1},
+      {w:5,n:73,q:"What does bool(y) return when y = 15 in Week 5?",o:["False","15","True","None"],a:2},
+      {w:5,n:74,q:"Which of the following is in Week 5's Some Values are False list?",o:["bool(\"0\")","bool(\" \")","bool([None])","bool(None)"],a:3},
+      {w:5,n:75,q:"Which of the following is in Week 5's Some Values are False list?",o:["bool(0)","bool(1)","bool(\"a\")","bool([1])"],a:0},
+      {w:5,n:76,q:"Which of the following is in Week 5's Some Values are False list?",o:["bool(\"abc\")","bool(\"\")","bool(123)","bool([\"apple\"])"],a:1},
+      {w:5,n:77,q:"Which of the following is in Week 5's Some Values are False list?",o:["bool(\"False\")","bool(True)","bool(())","bool(15)"],a:2},
+      {w:5,n:78,q:"Which of the following is in Week 5's Some Values are False list?",o:["bool(\"Hello\")","bool(123)","bool(1)","bool(False)"],a:3},
+      {w:5,n:79,q:"Which phrasing describes 20 * 59 inside Week 5's f-string?",o:["Math operation inside placeholder","Escape code inside string literal","Keyword argument to split()","Boolean check inside if"],a:0},
+      {w:5,n:80,q:"Which phrasing describes .2f inside {price:.2f}?",o:["Two-digit octal specifier","Fixed-point two-decimal modifier","Hexadecimal byte format","String truncation flag"],a:1},
+      {w:5,n:81,q:"Which error message appears in Week 5's String Format example?",o:["SyntaxError: invalid syntax","NameError: name 'age' is not defined","TypeError: must be str, not int","ValueError: invalid literal"],a:2},
+      {w:5,n:82,q:"Which error message appears in Week 5's Escape Character example?",o:["TypeError: must be str, not int","IndentationError: expected an indented block","KeyError: 'Vikings'","SyntaxError: invalid syntax"],a:3},
+      {w:5,n:83,q:"Which method in Week 5 returns a list of substrings separated by a delimiter?",o:["split()","join()","partition()","replace()"],a:0},
+      {w:5,n:84,q:"Which quote pair wraps the f-string in Week 5's Placeholders and Modifiers math example?",o:["Single quotes f'...'","Double quotes f\"...\"","Triple quotes f\"\"\"...\"\"\"","Parentheses f(...)"],a:1},
+      {w:5,n:85,q:"Which statement about bool() values is supported by Week 5?",o:["bool() only accepts strings","bool() mutates input variables","bool() returns True or False","bool() ignores None"],a:2},
+      {w:5,n:86,q:"Which check in Week 5 confirms 200 is an integer?",o:["type(200) == float","bool(200)","int(200.90)","isinstance(x, int)"],a:3},
+      {w:5,n:87,q:"Which check in Week 5 confirms 200.90 is NOT an integer?",o:["isinstance(x, int) returning False","bool(200.90) returning False","int(200.90) raising TypeError","type(200.90) returning int"],a:0},
+      {w:5,n:88,q:"Which line in Week 5's Boolean Values if/else example runs when b > a is False?",o:["print(\"b is greater than a\")","print(\"b is not greater than a\")","print(False)","print(\"a is equal to b\")"],a:1},
+      {w:5,n:89,q:"In Week 5's String Format slide, why does age = 36 cause an error with +?",o:["age is out of scope","+ cannot concatenate strings","age is an int, not str","txt lacks an f prefix"],a:2},
+      {w:5,n:90,q:"Which value is stored in price before {price:.2f} in Week 5?",o:["59.00","\"59\"","59.2","59"],a:3},
+      {w:5,n:91,q:"Which escape sequence in Week 5 corresponds to Form Feed?",o:["\\f","\\r","\\n","\\v"],a:0},
+      {w:5,n:92,q:"Which escape sequence in Week 5 corresponds to Alert / bell?",o:["\\t","\\a","\\b","\\\\"],a:1},
+      {w:5,n:93,q:"Which escape sequence in Week 5 corresponds to Tab?",o:["\\r","\\n","\\t","\\'"],a:2},
+      {w:5,n:94,q:"Which output is shown for print(bool(\"Hello\")) in Week 5?",o:["False","Hello","None","True"],a:3},
+      {w:5,n:95,q:"Which output is shown for print(bool(15)) in Week 5?",o:["True","False","15","None"],a:0},
+      {w:5,n:96,q:"Which value is evaluated as False in Week 5's Some Values are False slide?",o:["bool(\"False\")","bool(0)","bool(1)","bool(\"0\")"],a:1},
+      {w:5,n:97,q:"Which value is evaluated as False in Week 5's Some Values are False slide?",o:["bool(\" \")","bool([0])","bool(None)","bool(True)"],a:2},
+      {w:5,n:98,q:"Which value is evaluated as True in Week 5's Most Values are True slide?",o:["bool(0)","bool(())","bool({})","bool([\"apple\", \"cherry\", \"banana\"])"],a:3},
+      {w:5,n:99,q:"Which statement summarizes split(\",\") on \"Hello, World!\" in Week 5?",o:["Returns ['Hello', ' World!']","Returns ['Hello', 'World!']","Returns 'Hello World!'","Raises ValueError"],a:0},
+      {w:5,n:100,q:"Which statement summarizes Week 5's Escape Character rule?",o:["Escapes are only valid in print()","Backslash inserts restricted characters","Quotes cannot be escaped in Python","Forward slash escapes double quotes"],a:1},
+
+      // WEEK 6 (Q1-Q100)
+      {w:6,n:1,q:"Which arithmetic operator in Week 6 performs floor division?",o:["/","//","%","**"],a:1},
+      {w:6,n:2,q:"What does print(2 ** 5) output in Week 6's Example 2?",o:["10","25","32","64"],a:2},
+      {w:6,n:3,q:"What does print(15 // 2) output in Week 6's Example 3?",o:["7.5","8","6","7"],a:3},
+      {w:6,n:4,q:"What does print(5 % 2) output in Week 6's Example 4?",o:["1","2","0","2.5"],a:0},
+      {w:6,n:5,q:"In Week 6's Assignment Operators, what is x += 3 equivalent to?",o:["x = 3 + x","x = x + 3","x = x * 3","x = 3"],a:1},
+      {w:6,n:6,q:"Which assignment operator is shown in Week 6's print(x := 3) example?",o:["+=","**=",":=","|="],a:2},
+      {w:6,n:7,q:"Given x = 5, what does x &= 3 output in Week 6's Example 5?",o:["7","5","3","1"],a:3},
+      {w:6,n:8,q:"Given x = 5, what does x |= 3 output in Week 6's Example 6?",o:["7","1","8","0"],a:0},
+      {w:6,n:9,q:"Given x = 5 and y = 3, what does x == y return in Week 6?",o:["True","False","2","None"],a:1},
+      {w:6,n:10,q:"Given x = 5 and y = 3, what does x != y return in Week 6?",o:["False","None","True","8"],a:2},
+      {w:6,n:11,q:"Which logical operator reverses the Boolean result of an expression?",o:["and","or","xor","not"],a:3},
+      {w:6,n:12,q:"What do identity operators (is and is not) compare?",o:["Whether two variables are the same object","Whether two lists have equal lengths","Whether two strings share characters","Whether two numbers are both integers"],a:0},
+      {w:6,n:13,q:"Given x = [\"apple\", \"banana\"], y = [\"apple\", \"banana\"], and z = x, what is x is y?",o:["True","False","TypeError","None"],a:1},
+      {w:6,n:14,q:"Using the same lists (z = x), what does x is z return?",o:["False","Error","True","0"],a:2},
+      {w:6,n:15,q:"Using the same lists (x and y), what does x is not y return?",o:["False","None","1","True"],a:3},
+      {w:6,n:16,q:"Which membership operator tests whether a sequence does NOT contain a value?",o:["not in","is not","not of","excludes"],a:0},
+      {w:6,n:17,q:"Given fruits = [\"apple\", \"banana\", \"cherry\"], what does \"banana\" in fruits return?",o:["False","True","1","None"],a:1},
+      {w:6,n:18,q:"Which bitwise operator sets each bit to 1 if ONLY one of two bits is 1?",o:["&","|","^","~"],a:2},
+      {w:6,n:19,q:"Which bitwise operator inverts all the bits of its operand?",o:["<<",">>","^","~"],a:3},
+      {w:6,n:20,q:"In Week 6's Operator Precedence Example 1, what does print((6 + 3) - (6 + 3)) output?",o:["0","18","9","-9"],a:0},
+      {w:6,n:21,q:"In Week 6's Operator Precedence example, what does print(100 + 5 * 3) output?",o:["315","115","108","150"],a:1},
+      {w:6,n:22,q:"In Week 6's Operator Precedence example, what does print(5 + 4 - 7 + 3) output?",o:["19","1","5","-1"],a:2},
+      {w:6,n:23,q:"Which operator has the HIGHEST precedence in Week 6's precedence tables?",o:["**","*","not","()"],a:3},
+      {w:6,n:24,q:"Which operator sits immediately below () in Week 6's precedence table?",o:["**","+x","//","&"],a:0},
+      {w:6,n:25,q:"Which group sits below ** in Week 6's precedence table?",o:["* / // %","+x, -x, ~x","<< >>","== != >"],a:1},
+      {w:6,n:26,q:"Which operator has the LOWEST precedence in Week 6's precedence tables?",o:["and","not","or","|"],a:2},
+      {w:6,n:27,q:"Which brackets create a Python list in Week 6?",o:["{}","()","<>","[]"],a:3},
+      {w:6,n:28,q:"Which three characteristics describe list items in Week 6?",o:["Ordered, changeable, allow duplicates","Unordered, immutable, unique","Indexed, fixed-length, sorted","Keyed, unchangeable, typed"],a:0},
+      {w:6,n:29,q:"Where are new items placed by default when added to a list in Week 6?",o:["At index 0","At the end of the list","In alphabetical order","Before the last element"],a:1},
+      {w:6,n:30,q:"Given thislist = [\"apple\", \"banana\", \"cherry\"], what does len(thislist) return?",o:["2","4","3","5"],a:2},
+      {w:6,n:31,q:"Which list example in Week 6 shows mixed data types?",o:["[\"apple\", \"banana\", \"cherry\"]","[\"apple\", \"banana\", \"cherry\", \"apple\", \"cherry\"]","[\"blackcurrant\", \"watermelon\"]","[\"abc\", 34, True, 40, \"male\"]"],a:3},
+      {w:6,n:32,q:"According to Week 6's Python Collections (Arrays) note, when did dictionaries become ordered?",o:["As of Python 3.7","As of Python 3.5","As of Python 2.7","As of Python 4.0"],a:0},
+      {w:6,n:33,q:"Which collection is unordered, unchangeable, and unindexed with no duplicates?",o:["List","Set","Tuple","Dictionary"],a:1},
+      {w:6,n:34,q:"Given thislist = [\"apple\", \"banana\", \"cherry\"], what does thislist[1] return?",o:["\"apple\"","\"cherry\"","\"banana\"","IndexError"],a:2},
+      {w:6,n:35,q:"What does negative index -1 refer to in Week 6?",o:["The first item","The second-to-last item","The middle item","The last item"],a:3},
+      {w:6,n:36,q:"Given thislist = [\"apple\", \"banana\", \"cherry\", \"orange\", \"kiwi\", \"melon\", \"mango\"], what does thislist[2:5] return?",o:["['cherry', 'orange', 'kiwi']","['cherry', 'orange', 'kiwi', 'melon']","['banana', 'cherry', 'orange']","['orange', 'kiwi', 'melon']"],a:0},
+      {w:6,n:37,q:"What does thislist[2:] return on that same 7-item fruit list?",o:["['orange', 'kiwi', 'melon', 'mango']","['cherry', 'orange', 'kiwi', 'melon', 'mango']","['apple', 'banana']","['cherry', 'orange']"],a:1},
+      {w:6,n:38,q:"What does thislist[:4] return on that same 7-item fruit list?",o:["['apple', 'banana', 'cherry', 'orange', 'kiwi']","['banana', 'cherry', 'orange', 'kiwi']","['apple', 'banana', 'cherry', 'orange']","['orange', 'kiwi', 'melon', 'mango']"],a:2},
+      {w:6,n:39,q:"After thislist = [\"apple\", \"banana\", \"cherry\"] and thislist[1] = \"blackcurrant\", what is thislist?",o:["['blackcurrant', 'banana', 'cherry']","['apple', 'banana', 'blackcurrant']","['apple', 'blackcurrant', 'banana', 'cherry']","['apple', 'blackcurrant', 'cherry']"],a:3},
+      {w:6,n:40,q:"In Week 6's Change a Range of Item Values, what does thislist[1:3] = [\"blackcurrant\", \"watermelon\"] replace?",o:["Indices 1 and 2","Indices 1, 2, and 3","Indices 0 and 1","Only index 3"],a:0},
+      {w:6,n:41,q:"Which list method inserts an item at a specified index without replacing existing items?",o:["append()","insert()","extend()","replace()"],a:1},
+      {w:6,n:42,q:"After thislist = [\"apple\", \"banana\", \"cherry\"] and thislist.insert(2, \"watermelon\"), what is thislist?",o:["['watermelon', 'apple', 'banana', 'cherry']","['apple', 'watermelon', 'banana', 'cherry']","['apple', 'banana', 'watermelon', 'cherry']","['apple', 'banana', 'cherry', 'watermelon']"],a:2},
+      {w:6,n:43,q:"Which list method adds an item to the end of a list?",o:["insert()","push()","add()","append()"],a:3},
+      {w:6,n:44,q:"After thislist = [\"apple\", \"banana\", \"cherry\"] and thislist.remove(\"banana\"), what is thislist?",o:["['apple', 'cherry']","['banana', 'cherry']","['apple', 'banana']","[]"],a:0},
+      {w:6,n:45,q:"In Week 6's DELete slide, what does del thislist[0] do?",o:["Clears the entire list","Removes the first item by index","Pops and returns the last item","Deletes the variable name only"],a:1},
+      {w:6,n:46,q:"Given x = 15 and y = 4 in Week 6's Example 5, what is x / y?",o:["3","4.0","3.75","3.5"],a:2},
+      {w:6,n:47,q:"Given x = 15 and y = 4 in Week 6's Example 5, what is x ** y?",o:["60","19","11","50625"],a:3},
+      {w:6,n:48,q:"Given x = 5, what does x += 3 print in Week 6's Example 1?",o:["8","15","53","2"],a:0},
+      {w:6,n:49,q:"Given x = 5, what does x *= 3 print in Week 6's Example 2?",o:["8","15","125","53"],a:1},
+      {w:6,n:50,q:"Given x = 5, what does x **= 3 print in Week 6's Example 4?",o:["15","25","125","243"],a:2},
+      {w:6,n:51,q:"In Week 6's Bitwise AND binary breakdown for 5 & 3, what is 5 in binary?",o:["0011","0001","0111","0101"],a:3},
+      {w:6,n:52,q:"In Week 6's Bitwise OR binary breakdown for 5 | 3, what is the decimal result?",o:["7","1","8","2"],a:0},
+      {w:6,n:53,q:"Given x = 5 and y = 3, what does x < y return in Week 6?",o:["True","False","2","None"],a:1},
+      {w:6,n:54,q:"Given x = 5 and y = 3, what does x >= y return in Week 6?",o:["False","8","True","2"],a:2},
+      {w:6,n:55,q:"Given x = 5, what does not(x > 3 and x < 10) return in Week 6?",o:["True","5","None","False"],a:3},
+      {w:6,n:56,q:"Which operator checks equality of contents rather than object identity in Week 6?",o:["==","is",":=","in"],a:0},
+      {w:6,n:57,q:"Which operator checks inequality of contents rather than non-identity in Week 6?",o:["is not","!=","not in","~="],a:1},
+      {w:6,n:58,q:"Which shift operator pushes zeros in from the right and lets leftmost bits fall off?",o:[">>","~","<<","^"],a:2},
+      {w:6,n:59,q:"Which shift operator pushes copies of the leftmost bit in from the left?",o:["<<","&","|",">>"],a:3},
+      {w:6,n:60,q:"Why does print(5 + 4 - 7 + 3) evaluate left-to-right in Week 6?",o:["+ and - share equal precedence","- has higher precedence than +","Python disables associativity rules","Parentheses are inserted implicitly"],a:0},
+      {w:6,n:61,q:"Which of the following is NOT one of the 4 collection types named on Week 6's List slide?",o:["Tuple","ArrayList","Set","Dictionary"],a:1},
+      {w:6,n:62,q:"What does thislist = [\"apple\", \"banana\", \"cherry\", \"apple\", \"cherry\"] demonstrate?",o:["Lists forbid duplicate values","Lists sort duplicates automatically","Lists allow duplicate values","Lists convert duplicates to sets"],a:2},
+      {w:6,n:63,q:"In Week 6's Negative Indexing, what does thislist[-1] output for [\"apple\", \"banana\", \"cherry\"]?",o:["'apple'","'banana'","None","'cherry'"],a:3},
+      {w:6,n:64,q:"Which statement about thislist[2:5] in Week 6 is true?",o:["Position 5 is NOT included","Position 2 is excluded","Returns a tuple instead of a list","Requires negative step values"],a:0},
+      {w:6,n:65,q:"Which statement about thislist.append(\"orange\") in Week 6 is true?",o:["Inserts \"orange\" at index 0","Appends \"orange\" at the end","Replaces \"cherry\" with \"orange\"","Returns a new list without mutating"],a:1},
+      {w:6,n:66,q:"Which assignment operator performs floor-division assignment in Week 6?",o:["/=","%=","//=","**="],a:2},
+      {w:6,n:67,q:"Which assignment operator performs bitwise XOR assignment in Week 6?",o:["|=","&=","<<=","^="],a:3},
+      {w:6,n:68,q:"Which comparison operator tests \"Greater than or equal to\" in Week 6?",o:[">=","=>",">>","=="],a:0},
+      {w:6,n:69,q:"Which comparison operator tests \"Less than or equal to\" in Week 6?",o:["=<","<=","<<","!="],a:1},
+      {w:6,n:70,q:"Which logical operator returns True if at least one statement is true?",o:["and","not","or","is"],a:2},
+      {w:6,n:71,q:"Which logical operator returns True only if both statements are true?",o:["or","not","xor","and"],a:3},
+      {w:6,n:72,q:"In Week 6's Identity Operators, why is x is z True when z = x?",o:["Both names reference the same object","Both lists contain strings","is automatically sorts lists","Python interns all lists"],a:0},
+      {w:6,n:73,q:"In Week 6's Identity Operators, why is x is y False when x and y are separate list literals?",o:["Their elements differ in order","They are distinct objects in memory","is cannot compare lists","y is an immutable tuple"],a:1},
+      {w:6,n:74,q:"Which bitwise operator sits between ^ and == in Week 6's precedence table?",o:["&","<<","|","not"],a:2},
+      {w:6,n:75,q:"Which operator sits between << >> and ^ in Week 6's precedence table?",o:["|","~","**","&"],a:3},
+      {w:6,n:76,q:"Which collection type is ordered and changeable, and allows duplicate members?",o:["List","Tuple","Set","Dictionary"],a:0},
+      {w:6,n:77,q:"Which collection type is ordered and unchangeable, and allows duplicate members?",o:["List","Tuple","Set","Dictionary"],a:1},
+      {w:6,n:78,q:"Which collection type is ordered and changeable, with no duplicate members?",o:["List","Tuple","Dictionary","Set"],a:2},
+      {w:6,n:79,q:"Which method removes a specified item by value from a list in Week 6?",o:["del","pop()","discard()","remove()"],a:3},
+      {w:6,n:80,q:"Which keyword removes a specified index from a list in Week 6?",o:["del","erase","drop","unset"],a:0},
+      {w:6,n:81,q:"Given x = 15 and y = 4 in Week 6's Example 5, what is x % y?",o:["1","3","4","0"],a:1},
+      {w:6,n:82,q:"Given x = 15 and y = 4 in Week 6's Example 5, what is x // y?",o:["4","3.75","3","2"],a:2},
+      {w:6,n:83,q:"Given x = 5, what does x /= 3 print in Week 6's Example 3?",o:["1","1.5","2.0","1.6666666666666667"],a:3},
+      {w:6,n:84,q:"In Week 6's Bitwise AND, what is 0101 & 0011?",o:["0001","0111","0100","0010"],a:0},
+      {w:6,n:85,q:"In Week 6's Bitwise OR, what does 0111 equal in decimal?",o:["5","7","3","8"],a:1},
+      {w:6,n:86,q:"What does print(x > 3 and x < 10) output when x = 5 in Week 6?",o:["False","5","True","None"],a:2},
+      {w:6,n:87,q:"Which statement about x == y in Week 6's Identity Operators example is true?",o:["Compares object identity","Always returns False for lists","Requires z = x first","Compares list equality"],a:3},
+      {w:6,n:88,q:"Which statement about x != y in Week 6's Identity Operators example is true?",o:["Returns False because x equals y","Returns True because x is not y","Raises TypeError on lists","Checks memory addresses only"],a:0},
+      {w:6,n:89,q:"In Week 6's Membership Operators, what does x in y test?",o:["Whether x is identical to y","Whether x is present in sequence y","Whether x is a key in y only","Whether x has length greater than y"],a:1},
+      {w:6,n:90,q:"Which example shows insert() placing \"watermelon\" as the third item?",o:["thislist.insert(1, \"watermelon\")","thislist.insert(3, \"watermelon\")","thislist.insert(2, \"watermelon\")","thislist.append(\"watermelon\")"],a:2},
+      {w:6,n:91,q:"Which arithmetic operator computes the remainder of division?",o:["/","//","**","%"],a:3},
+      {w:6,n:92,q:"Which arithmetic operator raises x to the power of y?",o:["**","^","*","//"],a:0},
+      {w:6,n:93,q:"Which assignment operator shifts bits right and assigns?",o:["<<=",">>=","|=","^="],a:1},
+      {w:6,n:94,q:"Which assignment operator shifts bits left and assigns?",o:[">>=","&=","<<=",":="],a:2},
+      {w:6,n:95,q:"Which precedence group contains == != > >= < <= is is not in not in?",o:["Arithmetic operators","Logical operators","Bitwise shift operators","Comparisons, identity, and membership"],a:3},
+      {w:6,n:96,q:"Which list method is noted in Week 6 as capable of changing item order?",o:["Some list methods (e.g., sorting)","len()","Indexing [0]","del"],a:0},
+      {w:6,n:97,q:"What does thislist.remove(\"banana\") do if \"banana\" is in the list?",o:["Removes the last occurrence only","Removes the specified item","Replaces it with None","Shifts indices backward without deleting"],a:1},
+      {w:6,n:98,q:"Which expression prints ['banana', 'cherry'] in Week 6's DELete slide?",o:["del thislist[1]","thislist.remove(\"apple\") then del","thislist.append(\"banana\")","del thislist[0] on [\"apple\", \"banana\", \"cherry\"]"],a:3},
+      {w:6,n:99,q:"Which operator performs unary bitwise NOT in Week 6's precedence table?",o:["~x","-x","+x","!x"],a:0},
+      {w:6,n:100,q:"Which phrase summarizes Operator Precedence in Week 6?",o:["Random evaluation order by type","Order in which operations execute","Right-to-left evaluation for all math","Same rank for +, -, *, and /"],a:1},
+
+      // WEEK 7 (Q1-Q100)
+      {w:7,n:1,q:"Which two properties define a Python tuple in Week 7?",o:["Ordered and changeable","Ordered and unchangeable","Unordered and unindexed","Keyed and mutable"],a:1},
+      {w:7,n:2,q:"Can a tuple in Week 7 be created without parentheses?",o:["No, parentheses are mandatory","Only if it has one element","Yes, comma-separated values work","Only using tuple() casting"],a:2},
+      {w:7,n:3,q:"What does len(thistuple) return for (\"apple\", \"banana\", \"cherry\")?",o:["2","4","5","3"],a:3},
+      {w:7,n:4,q:"Which brackets are used to create a Python set in Week 7?",o:["Curly brackets {}","Square brackets []","Round brackets ()","Angle brackets <>"],a:0},
+      {w:7,n:5,q:"What does the asterisk note on Week 7's Set slide clarify?",o:["Sets can be accessed by index","Set items are unchangeable, though you can add and remove items","Sets preserve insertion order in all versions","Sets allow duplicate strings and integers"],a:1},
+      {w:7,n:6,q:"In Week 7's Set Items note, which two values are treated as duplicates in a set?",o:["False and None","True and \"1\"","True and 1","0 and \"\""],a:2},
+      {w:7,n:7,q:"Which two values are also treated as duplicates in Week 7's Set Items note?",o:["False and \"\"","None and 0","False and 1","False and 0"],a:3},
+      {w:7,n:8,q:"How can you access items in a set when indexing and keys are unavailable?",o:["Loop with for or test membership with in","Slice with [0:2]","Call set.get(0)","Use negative index [-1]"],a:0},
+      {w:7,n:9,q:"Which method adds a single new item to a set in Week 7?",o:["append()","add()","insert()","extend()"],a:1},
+      {w:7,n:10,q:"Which two methods remove an item from a set in Week 7?",o:["pop() and clear()","del and remove()","remove() and discard()","discard() and popitem()"],a:2},
+      {w:7,n:11,q:"How are data values stored in a Python dictionary in Week 7?",o:["As ordered sequences","As unique index lists","As comma-separated sets","As key:value pairs"],a:3},
+      {w:7,n:12,q:"In thisdict = {\"brand\": \"Ford\", \"model\": \"Mustang\", \"year\": 1964, \"year\": 2020}, what happens to \"year\"?",o:["2020 overwrites 1964","A KeyError is raised","Both values are kept as a list","1964 is kept and 2020 is ignored"],a:0},
+      {w:7,n:13,q:"What does len(thisdict) return for that same dictionary containing two \"year\" entries?",o:["4","3","2","5"],a:1},
+      {w:7,n:14,q:"Which dictionary method returns the same value lookup behavior as thisdict[\"model\"]?",o:["fetch()","keys()","get()","items()"],a:2},
+      {w:7,n:15,q:"Why is the object returned by car.keys() called a view in Week 7?",o:["It freezes keys against edits","It converts keys into a tuple","It deletes unused keys automatically","Dictionary changes reflect in it"],a:3},
+      {w:7,n:16,q:"How do you change the value of \"year\" to 2018 in thisdict?",o:["thisdict[\"year\"] = 2018","thisdict.update(\"year\", 2018)","thisdict(year = 2018)","thisdict.set(\"year\", 2018)"],a:0},
+      {w:7,n:17,q:"How do you add a new \"color\": \"red\" item to thisdict in Week 7?",o:["thisdict.add(\"color\", \"red\")","thisdict[\"color\"] = \"red\"","thisdict.append(\"color\", \"red\")","thisdict.insert(\"color\", \"red\")"],a:1},
+      {w:7,n:18,q:"Which method removes the dictionary item with the specified key name in Week 7?",o:["remove()","discard()","pop()","delete()"],a:2},
+      {w:7,n:19,q:"Which keyword removes the dictionary item with the specified key name in Week 7?",o:["unset","drop","erase","del"],a:3},
+      {w:7,n:20,q:"In Week 7's Tuple Items slide, what does unchangeable mean?",o:["Items cannot be changed, added, or removed after creation","Items cannot be read or unpacked after creation","Tuples cannot hold numbers or Booleans","Tuples cannot contain duplicate values"],a:0},
+      {w:7,n:21,q:"Which example from Week 7 shows a tuple of Boolean values?",o:["tuple1 = (\"apple\", \"banana\", \"cherry\")","tuple3 = (True, False, False)","tuple2 = (1, 5, 7, 9, 3)","thistuple = \"apple\", \"banana\", \"cherry\""],a:1},
+      {w:7,n:22,q:"What does print(type(myset)) output for myset = {\"apple\", \"banana\", \"cherry\"}?",o:["<class 'dict'>","<class 'tuple'>","<class 'set'>","<class 'list'>"],a:2},
+      {w:7,n:23,q:"What does thisset = {\"apple\", \"banana\", \"cherry\", \"apple\"} do to the duplicate \"apple\"?",o:["Converts it to \"APPLE\"","Raises a ValueError","Moves it to index 0","Ignores the duplicate value"],a:3},
+      {w:7,n:24,q:"In thisset = {\"apple\", \"banana\", \"cherry\", True, 1, 2}, why are True and 1 deduplicated?",o:["Sets treat True and 1 as the same value","Sets drop all Boolean values automatically","1 is converted to False","Sets only store strings and 2"],a:0},
+      {w:7,n:25,q:"What does print(\"banana\" in thisset) return when \"banana\" is in thisset?",o:["1","True","False","None"],a:1},
+      {w:7,n:26,q:"After thisset.add(\"orange\") on {\"apple\", \"banana\", \"cherry\"}, what is true?",o:["\"orange\" is appended at index 3","Duplicate \"orange\" is forbidden by pop()","\"orange\" is now in the set","The set becomes ordered alphabetically"],a:2},
+      {w:7,n:27,q:"After thisset.remove(\"banana\") on {\"apple\", \"banana\", \"cherry\"}, what remains?",o:["{'apple', 'banana'}","{'banana', 'cherry'}","set()","{'apple', 'cherry'}"],a:3},
+      {w:7,n:28,q:"According to Week 7's Dictionary slide, dictionaries were unordered in which Python versions?",o:["Python 3.6 and earlier","Python 3.7 and later","Only Python 2.x","All versions before 3.9"],a:0},
+      {w:7,n:29,q:"Which value types are shown in Week 7's Dictionary Items - Data Types example?",o:["Only strings and integers","String, int, boolean, and list","Tuples, sets, and complex numbers","Only Booleans and floats"],a:1},
+      {w:7,n:30,q:"Given thisdict = {\"brand\": \"Ford\", \"model\": \"Mustang\", \"year\": 1964}, what is x = thisdict[\"model\"]?",o:["\"Ford\"","1964","\"Mustang\"","None"],a:2},
+      {w:7,n:31,q:"After car[\"color\"] = \"white\" in Week 7's Get Keys in Dict example, what does x (saved from car.keys()) contain?",o:["dict_keys(['brand', 'model', 'year'])","['brand', 'model', 'year', 'color']","dict_values(['Ford', 'Mustang', 1964, 'white'])","dict_keys(['brand', 'model', 'year', 'color'])"],a:3},
+      {w:7,n:32,q:"After thisdict.pop(\"model\") on the Ford Mustang dictionary, which keys remain?",o:["'brand' and 'year'","'model' and 'year'","'brand' and 'model'","Only 'year'"],a:0},
+      {w:7,n:33,q:"After del thisdict[\"model\"] on the Ford Mustang dictionary, what is printed?",o:["{'model': 'Mustang'}","{'brand': 'Ford', 'year': 1964}","{}","{'brand': 'Ford', 'model': 'Mustang'}"],a:1},
+      {w:7,n:34,q:"Which arithmetic operator in Week 7 performs floor division?",o:["/","%","//","**"],a:2},
+      {w:7,n:35,q:"What does print(2 ** 5) output in Week 7's Example 2?",o:["10","25","64","32"],a:3},
+      {w:7,n:36,q:"Given x = 5, what does x &= 3 output in Week 7's Example 5?",o:["1","3","5","7"],a:0},
+      {w:7,n:37,q:"Given x = 5, what does x |= 3 output in Week 7's Example 6?",o:["1","7","8","0"],a:1},
+      {w:7,n:38,q:"Given x = [\"apple\", \"banana\"], y = [\"apple\", \"banana\"], and z = x, what is x is y?",o:["True","None","False","TypeError"],a:2},
+      {w:7,n:39,q:"Using those same lists (z = x), what is x is z?",o:["False","Error","0","True"],a:3},
+      {w:7,n:40,q:"What does print(100 + 5 * 3) output in Week 7's Operator Precedence example?",o:["115","315","108","150"],a:0},
+      {w:7,n:41,q:"What does print(5 + 4 - 7 + 3) output in Week 7's Operator Precedence example?",o:["19","5","1","-1"],a:1},
+      {w:7,n:42,q:"Which brackets create a Python list in Week 7?",o:["{}","()","[]","<>"],a:2},
+      {w:7,n:43,q:"Given thislist = [\"apple\", \"banana\", \"cherry\"], what does thislist[-1] return?",o:["\"apple\"","\"banana\"","None","\"cherry\""],a:3},
+      {w:7,n:44,q:"Given thislist = [\"apple\", \"banana\", \"cherry\", \"orange\", \"kiwi\", \"melon\", \"mango\"], what does thislist[2:5] return?",o:["['cherry', 'orange', 'kiwi']","['cherry', 'orange', 'kiwi', 'melon']","['banana', 'cherry', 'orange']","['orange', 'kiwi', 'melon']"],a:0},
+      {w:7,n:45,q:"After thislist.insert(2, \"watermelon\") on [\"apple\", \"banana\", \"cherry\"], what is thislist?",o:["['watermelon', 'apple', 'banana', 'cherry']","['apple', 'banana', 'watermelon', 'cherry']","['apple', 'watermelon', 'banana', 'cherry']","['apple', 'banana', 'cherry', 'watermelon']"],a:1},
+      {w:7,n:46,q:"After thislist.append(\"orange\") on [\"apple\", \"banana\", \"cherry\"], what is thislist?",o:["['orange', 'apple', 'banana', 'cherry']","['apple', 'orange', 'banana', 'cherry']","['apple', 'banana', 'cherry', 'orange']","['apple', 'banana', 'orange']"],a:2},
+      {w:7,n:47,q:"After thislist.remove(\"banana\") on [\"apple\", \"banana\", \"cherry\"], what is thislist?",o:["['banana', 'cherry']","['apple', 'banana']","[]","['apple', 'cherry']"],a:3},
+      {w:7,n:48,q:"Which collection in Week 7 is ordered and unchangeable, and allows duplicates?",o:["Tuple","Set","Dictionary","Frozen Set"],a:0},
+      {w:7,n:49,q:"Which collection in Week 7 is unordered, unindexed, and has no duplicate members?",o:["List","Set","Tuple","Dictionary"],a:1},
+      {w:7,n:50,q:"Which collection in Week 7 is ordered (Python 3.7+) and changeable, with no duplicate keys?",o:["List","Tuple","Dictionary","Set"],a:2},
+      {w:7,n:51,q:"Which tuple example in Week 7 contains integer values?",o:["tuple1 = (\"apple\", \"banana\", \"cherry\")","tuple3 = (True, False, False)","thistuple = \"apple\", \"banana\", \"cherry\"","tuple2 = (1, 5, 7, 9, 3)"],a:3},
+      {w:7,n:52,q:"Which set example in Week 7 contains integer values?",o:["set2 = {1, 5, 7, 9, 3}","set1 = {\"apple\", \"banana\", \"cherry\"}","set3 = {True, False, False}","thisset = {\"apple\", \"banana\", \"cherry\"}"],a:0},
+      {w:7,n:53,q:"What does set1 = {\"abc\", 34, True, 40, \"male\"} demonstrate?",o:["Sets can only hold strings","Sets can contain different data types","Sets preserve exact literal order","Sets convert integers to strings"],a:1},
+      {w:7,n:54,q:"Which method is explicitly recommended alongside remove() to remove a set item?",o:["pop()","clear()","discard()","del"],a:2},
+      {w:7,n:55,q:"In Week 7's Dictionary example, what is the value of \"model\"?",o:["\"Ford\"","1964","\"red\"","\"Mustang\""],a:3},
+      {w:7,n:56,q:"Which method returns a list-like view of all keys in a dictionary?",o:["keys()","values()","items()","get()"],a:0},
+      {w:7,n:57,q:"Given car = {\"brand\": \"Ford\", \"model\": \"Mustang\", \"year\": 1964} and x = car.keys(), what is x before adding \"color\"?",o:["dict_keys(['brand', 'model', 'year', 'color'])","dict_keys(['brand', 'model', 'year'])","['brand', 'model', 'year']","dict_values(['Ford', 'Mustang', 1964])"],a:1},
+      {w:7,n:58,q:"In Week 7's Change Values slide, what does thisdict[\"year\"] = 2018 do?",o:["Appends a duplicate \"year\" key","Deletes \"year\" from the dictionary","Updates the value of \"year\" to 2018","Raises a TypeError"],a:2},
+      {w:7,n:59,q:"Which assignment operator performs floor-division assignment in Week 7?",o:["/=","%=","**=","//="],a:3},
+      {w:7,n:60,q:"Which logical operator returns True if both statements are true?",o:["and","or","not","is"],a:0},
+      {w:7,n:61,q:"Which logical operator returns True if at least one statement is true?",o:["and","or","not","xor"],a:1},
+      {w:7,n:62,q:"In Week 7's Membership Operators, what does \"banana\" in fruits return?",o:["False","1","True","None"],a:2},
+      {w:7,n:63,q:"What does print((6 + 3) - (6 + 3)) output in Week 7?",o:["9","18","-9","0"],a:3},
+      {w:7,n:64,q:"Which list slice returns ['cherry', 'orange', 'kiwi', 'melon', 'mango'] from the 7-item fruit list?",o:["thislist[2:]","thislist[:2]","thislist[2:5]","thislist[-2:]"],a:0},
+      {w:7,n:65,q:"Which list slice returns ['apple', 'banana', 'cherry', 'orange'] from the 7-item fruit list?",o:["thislist[0:3]","thislist[:4]","thislist[4:]","thislist[:3]"],a:1},
+      {w:7,n:66,q:"In Week 7's DELete slide, what does del thislist[0] remove?",o:["The last item","All items","The first item","Only duplicates"],a:2},
+      {w:7,n:67,q:"Which statement about tuple indexing in Week 7 is true?",o:["Tuples cannot be indexed","Indexing starts at 1","Negative indexing is forbidden","First item is [0], second is [1]"],a:3},
+      {w:7,n:68,q:"Which statement about set ordering in Week 7 is true?",o:["Items have no defined order and may appear differently","Items are always sorted ascending by type","Items are locked in insertion order forever","Items are indexed with negative numbers"],a:0},
+      {w:7,n:69,q:"In thisset = {\"apple\", \"banana\", \"cherry\", False, True, 0}, which duplicate is removed?",o:["True","0","\"apple\"","\"cherry\""],a:1},
+      {w:7,n:70,q:"What does len(thisset) return for thisset = {\"apple\", \"banana\", \"cherry\"}?",o:["2","4","3","5"],a:2},
+      {w:7,n:71,q:"In Week 7's Access Items loop for a set, what does for x in thisset: print(x) do?",o:["Prints indices 0, 1, 2","Raises a TypeError","Sorts items alphabetically first","Loops through and prints set values"],a:3},
+      {w:7,n:72,q:"In Week 7's Dictionary Items - Data Types example, which key holds a list?",o:["\"colors\"","\"brand\"","\"electric\"","\"year\""],a:0},
+      {w:7,n:73,q:"What does thisdict.get(\"model\") return for {\"brand\": \"Ford\", \"model\": \"Mustang\", \"year\": 1964}?",o:["\"Ford\"","\"Mustang\"","1964","None"],a:1},
+      {w:7,n:74,q:"Which method in Week 7 removes a dictionary item by key name?",o:["remove()","discard()","pop()","clear()"],a:2},
+      {w:7,n:75,q:"Which keyword in Week 7 removes a dictionary item by key name?",o:["popitem","unset","remove","del"],a:3},
+      {w:7,n:76,q:"Given x = 15 and y = 4 in Week 7's Example 5, what is x / y?",o:["3.75","3","4.0","3.5"],a:0},
+      {w:7,n:77,q:"Given x = 15 and y = 4 in Week 7's Example 5, what is x ** y?",o:["60","50625","19","11"],a:1},
+      {w:7,n:78,q:"Given x = 5, what does x += 3 print in Week 7's Example 1?",o:["53","15","8","2"],a:2},
+      {w:7,n:79,q:"Given x = 5, what does x *= 3 print in Week 7's Example 2?",o:["8","125","53","15"],a:3},
+      {w:7,n:80,q:"Given x = 5, what does x /= 3 print in Week 7's Example 3?",o:["1.6666666666666667","1","1.5","2.0"],a:0},
+      {w:7,n:81,q:"Given x = 5, what does x **= 3 print in Week 7's Example 4?",o:["15","125","25","243"],a:1},
+      {w:7,n:82,q:"Given x = 5 and y = 3, what does x == y return in Week 7?",o:["True","2","False","None"],a:2},
+      {w:7,n:83,q:"Given x = 5 and y = 3, what does x != y return in Week 7?",o:["False","None","8","True"],a:3},
+      {w:7,n:84,q:"Given x = 5, what does print(x > 3 and x < 10) output in Week 7?",o:["True","False","5","None"],a:0},
+      {w:7,n:85,q:"Given x = 5, what does print(not(x > 3 and x < 10)) output in Week 7?",o:["True","False","5","None"],a:1},
+      {w:7,n:86,q:"In Week 7's Identity Operators, what does x is not y return for two distinct equal lists?",o:["False","None","True","1"],a:2},
+      {w:7,n:87,q:"Which bitwise operator inverts all the bits in Week 7?",o:["&","|","^","~"],a:3},
+      {w:7,n:88,q:"Which operator has the highest precedence in Week 7?",o:["()","**","*","not"],a:0},
+      {w:7,n:89,q:"Which operator has the lowest precedence in Week 7?",o:["and","or","not","|"],a:1},
+      {w:7,n:90,q:"Which list property allows [\"apple\", \"banana\", \"cherry\", \"apple\", \"cherry\"]?",o:["Uniqueness","Immutability","Duplicate support","Key-value mapping"],a:2},
+      {w:7,n:91,q:"After thislist[1] = \"blackcurrant\" on [\"apple\", \"banana\", \"cherry\"], what is thislist?",o:["['blackcurrant', 'banana', 'cherry']","['apple', 'banana', 'blackcurrant']","['apple', 'blackcurrant', 'banana', 'cherry']","['apple', 'blackcurrant', 'cherry']"],a:3},
+      {w:7,n:92,q:"In thislist[1:3] = [\"blackcurrant\", \"watermelon\"], which indices are replaced?",o:["Indices 1 and 2","Indices 1, 2, and 3","Indices 0 and 1","Only index 3"],a:0},
+      {w:7,n:93,q:"Which tuple creation syntax is explicitly shown on Week 7's first Tuple slide?",o:["thistuple = [\"apple\", \"banana\", \"cherry\"]","thistuple = (\"apple\", \"banana\", \"cherry\")","thistuple = {\"apple\", \"banana\", \"cherry\"}","thistuple = {\"a\": \"apple\"}"],a:1},
+      {w:7,n:94,q:"Which statement about set items in Week 7 is FALSE?",o:["They do not allow duplicate values","They are unordered","They can be accessed by index [0]","They cannot be changed after creation"],a:2},
+      {w:7,n:95,q:"In Week 7's Set Items slide, why does thisset = {\"apple\", \"banana\", \"cherry\", True, 1, 2} omit 1?",o:["Sets only store even integers","1 is treated as a string","Sets drop numbers larger than 1","True and 1 are equal in sets"],a:3},
+      {w:7,n:96,q:"Which collection type is written with curly brackets and stores key:value pairs?",o:["Dictionary","Tuple","List","FrozenSet"],a:0},
+      {w:7,n:97,q:"What happens when a dictionary contains duplicate keys in Week 7?",o:["Raises a SyntaxError","Duplicate values overwrite existing values","Keys are merged into a tuple","The first key-value pair is deleted"],a:1},
+      {w:7,n:98,q:"Which method in Week 7 retrieves \"Mustang\" safely using the \"model\" key?",o:["thisdict.keys(\"model\")","thisdict.pop(\"model\")","thisdict.get(\"model\")","thisdict.add(\"model\")"],a:2},
+      {w:7,n:99,q:"Which statement updates car with a new \"color\" key in Week 7?",o:["car.append(\"color\", \"white\")","car.insert(\"color\", \"white\")","car.add(\"color\", \"white\")","car[\"color\"] = \"white\""],a:3},
+      {w:7,n:100,q:"Which two mechanisms are shown in Week 7 for removing an item from a dictionary?",o:["pop() and del","remove() and discard()","add() and get()","keys() and clear()"],a:0},
+
+      // WEEK 8 (Q1-Q100)
+      {w:8,n:1,q:"Who created Python, and in what year was it released?",o:["Guido van Rossum, 1991","Dennis Ritchie, 1972","James Gosling, 1995","Bjarne Stroustrup, 1985"],a:0},
+      {w:8,n:2,q:"Which of the following is NOT listed as a Python programming paradigm in Week 8?",o:["Procedural","Event-driven","Object-oriented","Functional"],a:1},
+      {w:8,n:3,q:"How does Python define code scope such as loops, functions, and classes?",o:["Curly brackets {}","Semicolons ;","Indentation with whitespace","End-of-block keywords"],a:2},
+      {w:8,n:4,q:"In Week 8's Google Colab setup, what happens at Step 5 when you tap Connect?",o:["Code is saved to a .py server file","Syntax errors are auto-fixed","Local variables become global","Colab links to a temporary cloud computer"],a:3},
+      {w:8,n:5,q:"In Python indentation rules, what is the minimum number of spaces required for a block?",o:["At least one space","Exactly four spaces","Two tabs","Eight spaces"],a:0},
+      {w:8,n:6,q:"How does Python handle variable declaration compared to statically typed languages?",o:["It requires var or let","It has no command for declaring variables","It requires explicit type prefixes","It only allows constants"],a:1},
+      {w:8,n:7,q:"Which character starts a single-line comment in Python?",o:["//","/*","#","--"],a:2},
+      {w:8,n:8,q:"What is the slide's note regarding multiline comments in Python?",o:["Triple quotes are official comments","/* ... */ is standard","Semicolons delimit blocks","Python has no true multiline comment syntax"],a:3},
+      {w:8,n:9,q:"What happens if two statements are placed on the same line without a newline or semicolon?",o:["Python raises an error","The second statement is ignored","Both run concurrently","Python joins them as strings"],a:0},
+      {w:8,n:10,q:"Which print() parameter prevents a trailing newline by default?",o:["sep","end","flush","file"],a:1},
+      {w:8,n:11,q:"How do you mix text and numbers in one print() call in Week 8?",o:["Use + directly","Wrap numbers in {}","Separate them with a comma","Cast text to int"],a:2},
+      {w:8,n:12,q:"Which function checks the data type of a variable in Python?",o:["typeof()","datatype()","isinstance()","type()"],a:3},
+      {w:8,n:13,q:"Are Python variable names case-sensitive?",o:["Yes, a and A are distinct","No, they fold to lowercase","Only for uppercase names","Only inside functions"],a:0},
+      {w:8,n:14,q:"Which variable name is ILLEGAL in Python?",o:["_my_var","2myvar","myVar","MYVAR"],a:1},
+      {w:8,n:15,q:"Which naming convention capitalizes every word, including the first?",o:["Camel Case","Snake Case","Pascal Case","Kebab Case"],a:2},
+      {w:8,n:16,q:"What is extracting collection values into variables called in Week 8?",o:["Casting","Slicing","Concatenation","Unpacking"],a:3},
+      {w:8,n:17,q:"What error occurs when combining x = 5 and y = \"John\" with print(x + y)?",o:["TypeError","ValueError","SyntaxError","IndentationError"],a:0},
+      {w:8,n:18,q:"In Week 8's global variable example with x = 'awesome' and a local x = 'fantastic' inside myfunc(), what does print('Python is ' + x) output?",o:["Python is fantastic","Python is awesome","Python is None","Raises NameError"],a:1},
+      {w:8,n:19,q:"Which keyword allows changing a global variable inside a function?",o:["extern","nonlocal","global","static"],a:2},
+      {w:8,n:20,q:"Which built-in category contains dict?",o:["Sequence Types","Set Types","Binary Types","Mapping Type"],a:3},
+      {w:8,n:21,q:"Which built-in category contains frozenset?",o:["Set Types","Mapping Type","Text Type","Numeric Types"],a:0},
+      {w:8,n:22,q:"Which built-in category contains bytearray and memoryview?",o:["Sequence Types","Binary Types","Boolean Type","Text Type"],a:1},
+      {w:8,n:23,q:"What are the three numeric types in Python?",o:["int, long, float","int, double, complex","int, float, complex","byte, int, float"],a:2},
+      {w:8,n:24,q:"Which letter marks the imaginary part of a Python complex number?",o:["i","k","z","j"],a:3},
+      {w:8,n:25,q:"What does int(2.8) produce during casting?",o:["2","3","2.8","2.0"],a:0},
+      {w:8,n:26,q:"What does float(\"4.2\") produce during casting?",o:["4","4.2","\"4.2\"","5.0"],a:1},
+      {w:8,n:27,q:"What does str(3.0) produce during casting?",o:["3","3.0","'3.0'","None"],a:2},
+      {w:8,n:28,q:"Does Python have a separate character data type?",o:["Yes, char","Yes, rune","Only in ASCII mode","No, a single character is a string of length 1"],a:3},
+      {w:8,n:29,q:"Given a = \"Hello, World!\", what does a[1] return?",o:["'e'","'H'","'l'","','"],a:0},
+      {w:8,n:30,q:"Given a = \"Hello, World!\", what does len(a) return?",o:["12","13","14","11"],a:1},
+      {w:8,n:31,q:"Which keyword tests whether a substring is absent from a string?",o:["without","exclude","not in","is not"],a:2},
+      {w:8,n:32,q:"What does \"Hello, World!\".replace(\"H\", \"J\") return?",o:["\"Hello, World!\"","\"Jello, world!\"","\"JELLO, WORLD!\"","\"Jello, World!\""],a:3},
+      {w:8,n:33,q:"Which operator concatenates two strings?",o:["+","&","*","."],a:0},
+      {w:8,n:34,q:"In which Python version were f-strings introduced?",o:["Python 2.7","Python 3.6","Python 3.8","Python 3.10"],a:1},
+      {w:8,n:35,q:"What does f\"The price is {59:.2f} dollars\" output?",o:["The price is 59 dollars","The price is 59.0 dollars","The price is 59.00 dollars","The price is 59.000 dollars"],a:2},
+      {w:8,n:36,q:"What does \"Hello, World!\".split(\",\") return?",o:["('Hello', ' World!')","{'Hello', ' World!'}","\"Hello World!\"","['Hello', ' World!')"],a:3},
+      {w:8,n:37,q:"Which escape sequence represents a tab in Python?",o:["\\t","\\n","\\r","\\b"],a:0},
+      {w:8,n:38,q:"Which escape sequence represents a backslash?",o:["\\/","\\\\","\\b","\\f"],a:1},
+      {w:8,n:39,q:"Which of the following evaluates to False with bool()?",o:["bool(\"abc\")","bool(123)","bool(())","bool([\"apple\"])"],a:2},
+      {w:8,n:40,q:"What does isinstance(200.90, int) return?",o:["True","1","None","False"],a:3},
+      {w:8,n:41,q:"Which operator performs floor division in Python?",o:["//","/","%","**"],a:0},
+      {w:8,n:42,q:"Given x = 15 and y = 4, what is x / y?",o:["3","3.75","4.0","3.5"],a:1},
+      {w:8,n:43,q:"Given x = 5, what does x &= 3 produce?",o:["7","3","1","5"],a:2},
+      {w:8,n:44,q:"Given x = 5, what does x |= 3 produce?",o:["1","3","5","7"],a:3},
+      {w:8,n:45,q:"Which operator is the walrus assignment operator in Week 8?",o:[":=","==","+=","<<="],a:0},
+      {w:8,n:46,q:"Which logical operator reverses a Boolean result?",o:["and","not","or","xor"],a:1},
+      {w:8,n:47,q:"Given x = [\"apple\", \"banana\"], y = [\"apple\", \"banana\"], and z = x, what is x is y?",o:["True","None","False","Error"],a:2},
+      {w:8,n:48,q:"Using those same lists (z = x), what is x is z?",o:["False","None","0","True"],a:3},
+      {w:8,n:49,q:"Which bitwise operator shifts left by pushing zeros in from the right?",o:["<<",">>","^","~"],a:0},
+      {w:8,n:50,q:"What does print(100 + 5 * 3) output?",o:["315","108","115","150"],a:2},
+      {w:8,n:51,q:"In Week 8's operator precedence table, which operator has the highest precedence?",o:["**","*","not","()"],a:3},
+      {w:8,n:52,q:"In Week 8's operator precedence table, which operator has the lowest precedence?",o:["or","and","not","=="],a:0},
+      {w:8,n:53,q:"What does print(5 + 4 - 7 + 3) output?",o:["1","5","19","-1"],a:1},
+      {w:8,n:54,q:"Which list slice returns ['cherry', 'orange', 'kiwi'] from the 7-item fruit list?",o:["thislist[2:]","thislist[:4]","thislist[2:5]","thislist[-1:]"],a:2},
+      {w:8,n:55,q:"After thislist.insert(2, \"watermelon\") on [\"apple\", \"banana\", \"cherry\"], what is thislist?",o:["['watermelon', 'apple', 'banana', 'cherry']","['apple', 'watermelon', 'banana', 'cherry']","['apple', 'banana', 'cherry', 'watermelon']","['apple', 'banana', 'watermelon', 'cherry']"],a:3},
+      {w:8,n:56,q:"Which tuple property allows (\"apple\", \"banana\", \"cherry\") to be indexed starting at [0]?",o:["Ordered","Unordered","Mutable","Unindexed"],a:0},
+      {w:8,n:57,q:"Which set method removes an item without raising an error if it is absent?",o:["remove()","discard()","pop()","clear()"],a:1},
+      {w:8,n:58,q:"In Week 8's Set Items note, which two values are treated as duplicates?",o:["True and \"1\"","False and None","True and 1","0 and \"\""],a:2},
+      {w:8,n:59,q:"In Week 8's Dictionary slide, when did dictionaries become ordered?",o:["Python 3.6 and earlier","Python 2.7","Python 3.9","Python 3.7 and later"],a:3},
+      {w:8,n:60,q:"Why is car.keys() called a view in Week 8?",o:["Changes to the dictionary appear in it","It converts keys into a tuple","It prevents modifying keys","It deletes duplicate values"],a:0},
+      {w:8,n:61,q:"Which algorithm control structure executes steps in order with no condition?",o:["Selection","Sequence","Iteration","Recursion"],a:1},
+      {w:8,n:62,q:"What is the selection structure also called in Week 8?",o:["Loop structure","Branching structure","Decision structure","Sequential structure"],a:2},
+      {w:8,n:63,q:"Which control structure repeats a block of instructions based on a logical test?",o:["Sequence","Selection","Assignment","Iteration"],a:3},
+      {w:8,n:64,q:"Which three loop implementations are listed under Iteration in Week 8?",o:["Repeat Until, While, For","Do-While, For, Foreach","While, Until, Switch","For, Range, Break"],a:0},
+      {w:8,n:65,q:"What error does Week 8 show when an if body is not indented?",o:["SyntaxError","IndentationError","NameError","TypeError"],a:1},
+      {w:8,n:66,q:"In Week 8's Multiple Statements in If Block slide, what is required of all statements inside the block?",o:["Separate if headers","Semicolons at the end","Identical indentation level","global declarations"],a:2},
+      {w:8,n:67,q:"What does print(2 ** 5) output in Week 8's Example 2?",o:["10","25","64","32"],a:3},
+      {w:8,n:68,q:"What does print(15 // 2) output in Week 8's Example 3?",o:["7","7.5","8","1"],a:0},
+      {w:8,n:69,q:"What does print(5 % 2) output in Week 8's Example 4?",o:["2","1","0","2.5"],a:1},
+      {w:8,n:70,q:"Given x = 5, what does x += 3 output?",o:["53","15","8","2"],a:2},
+      {w:8,n:71,q:"Given x = 5, what does x **= 3 output?",o:["15","25","243","125"],a:3},
+      {w:8,n:72,q:"Given x = 5 and y = 3, what does x != y return?",o:["True","False","2","None"],a:0},
+      {w:8,n:73,q:"Given x = 5, what does print(not(x > 3 and x < 10)) output?",o:["True","False","5","None"],a:1},
+      {w:8,n:74,q:"In Week 8's Identity Operators, what does x is not y return for two distinct equal lists?",o:["False","None","True","1"],a:2},
+      {w:8,n:75,q:"What does print((6 + 3) - (6 + 3)) output?",o:["9","18","-9","0"],a:3},
+      {w:8,n:76,q:"Which list slice returns ['cherry', 'orange', 'kiwi', 'melon', 'mango']?",o:["thislist[2:]","thislist[:2]","thislist[2:5]","thislist[-2:]"],a:0},
+      {w:8,n:77,q:"Which list slice returns ['apple', 'banana', 'cherry', 'orange']?",o:["thislist[0:3]","thislist[:4]","thislist[4:]","thislist[:3]"],a:1},
+      {w:8,n:78,q:"After thislist[1] = \"blackcurrant\" on [\"apple\", \"banana\", \"cherry\"], what is thislist?",o:["['blackcurrant', 'banana', 'cherry']","['apple', 'banana', 'blackcurrant']","['apple', 'blackcurrant', 'cherry']","['apple', 'blackcurrant', 'banana', 'cherry']"],a:2},
+      {w:8,n:79,q:"After thislist.append(\"orange\") on [\"apple\", \"banana\", \"cherry\"], what is thislist?",o:["['orange', 'apple', 'banana', 'cherry']","['apple', 'orange', 'banana', 'cherry']","['apple', 'banana', 'orange']","['apple', 'banana', 'cherry', 'orange']"],a:3},
+      {w:8,n:80,q:"After thislist.remove(\"banana\") on [\"apple\", \"banana\", \"cherry\"], what is thislist?",o:["['apple', 'cherry']","['banana', 'cherry']","['apple', 'banana']","[]"],a:0},
+      {w:8,n:81,q:"After del thislist[0] on [\"apple\", \"banana\", \"cherry\"], what is thislist?",o:["['apple', 'cherry']","['banana', 'cherry']","['apple', 'banana']","['cherry']"],a:1},
+      {w:8,n:82,q:"Can a tuple be created without parentheses in Week 8?",o:["No, parentheses are mandatory","Only if it has one item","Yes, comma-separated values work","Only with tuple()"],a:2},
+      {w:8,n:83,q:"Which statement about sets in Week 8 is FALSE?",o:["Sets do not allow duplicate values","Sets are unordered","Sets can be added to and removed from","Sets can be accessed by index [0]"],a:3},
+      {w:8,n:84,q:"In thisset = {\"apple\", \"banana\", \"cherry\", False, True, 0}, which duplicate is removed?",o:["0","True","\"apple\"","\"cherry\""],a:0},
+      {w:8,n:85,q:"Which method adds one new item to a set?",o:["append()","add()","insert()","extend()"],a:1},
+      {w:8,n:86,q:"In thisdict = {\"brand\": \"Ford\", \"model\": \"Mustang\", \"year\": 1964, \"year\": 2020}, what is len(thisdict)?",o:["4","2","3","5"],a:2},
+      {w:8,n:87,q:"Which dictionary method gives the same lookup behavior as thisdict[\"model\"]?",o:["keys()","items()","values()","get()"],a:3},
+      {w:8,n:88,q:"How do you add a new \"color\": \"red\" pair to thisdict in Week 8?",o:["thisdict[\"color\"] = \"red\"","thisdict.add(\"color\", \"red\")","thisdict.append(\"color\", \"red\")","thisdict.insert(\"color\", \"red\")"],a:0},
+      {w:8,n:89,q:"Which method removes a dictionary item by key name?",o:["remove()","pop()","discard()","clear()"],a:1},
+      {w:8,n:90,q:"Which keyword removes a dictionary item by key name?",o:["unset","drop","del","erase"],a:2},
+      {w:8,n:91,q:"In Week 8's sequence algorithm for the average of six numbers, what is Step 3?",o:["Start","Input Sum","Output Average","Average = Sum / 6"],a:3},
+      {w:8,n:92,q:"In Week 8's selection structure form, what happens if the condition is false?",o:["else runs Task B","The program halts","Task A repeats","A syntax error occurs"],a:0},
+      {w:8,n:93,q:"Which comparison operator is listed as <> on Week 8's control-structures slide?",o:["Equal to","Not equal to","Less than or equal to","Greater than"],a:1},
+      {w:8,n:94,q:"In Week 8's IF STATEMENT slide, what happens when the condition is false?",o:["The if block repeats","An exception is raised","The statement is skipped and execution continues","The else block is mandatory"],a:2},
+      {w:8,n:95,q:"Which statement about THE IF-ELSE STATEMENT is made in Week 8?",o:["else can appear without if","Conditions must use =","Indentation is ignored","if-else never appears without if"],a:3},
+      {w:8,n:96,q:"In Week 8's flowchart diagram, which shape represents a Decision test?",o:["Diamond","Rectangle","Hexagon","Circle"],a:0},
+      {w:8,n:97,q:"In Week 8's flowchart diagram, which shape represents Repetition (while condition)?",o:["Diamond","Hexagon","Rectangle","Oval"],a:1},
+      {w:8,n:98,q:"What does a = 33; b = 200; if b > a: print(\"b is greater than a\") print?",o:["a is greater than b","True","b is greater than a","Nothing"],a:2},
+      {w:8,n:99,q:"What does number = 15; if number > 0: print(\"The number is positive\") print?",o:["True","15","Positive","The number is positive"],a:3},
+      {w:8,n:100,q:"In Week 8's Multiple Statements in If Block example with age = 20, how many lines print?",o:["3","1","2","0"],a:0},
+
+      // WEEK 9 (Q1-Q100)
+      {w:9,n:1,q:"Who created Python, and in what year was it released?",o:["Guido van Rossum, 1991","Dennis Ritchie, 1972","James Gosling, 1995","Bjarne Stroustrup, 1985"],a:0},
+      {w:9,n:2,q:"Which of the following is NOT listed as a Python programming paradigm in Week 9?",o:["Procedural","Event-driven","Object-oriented","Functional"],a:1},
+      {w:9,n:3,q:"How does Python define scope such as loops, functions, and classes?",o:["Curly brackets {}","Semicolons ;","Indentation with whitespace","End-of-block keywords"],a:2},
+      {w:9,n:4,q:"In Week 9's Google Colab setup, what happens at Step 5 when you tap Connect?",o:["Code is saved to a .py server file","Syntax errors are auto-fixed","Local variables become global","Colab links the notebook to a temporary cloud computer"],a:3},
+      {w:9,n:5,q:"In Python indentation rules, what is the minimum number of spaces required for a block?",o:["At least one space","Exactly four spaces","Two tabs","Eight spaces"],a:0},
+      {w:9,n:6,q:"How does Python handle variable declaration?",o:["It requires var or let","It has no command for declaring a variable","It requires explicit type prefixes","It only allows constants"],a:1},
+      {w:9,n:7,q:"Which character starts a single-line comment in Python?",o:["//","/*","#","--"],a:2},
+      {w:9,n:8,q:"What does Week 9 say about multiline comments in Python?",o:["Triple quotes are official comments","/* ... */ is standard","Semicolons delimit blocks","Python does not really have a syntax for multiline comments"],a:3},
+      {w:9,n:9,q:"What happens if two statements are placed on the same line without a separator (newline or ;)?",o:["Python raises an error","The second statement is ignored","Both run concurrently","Python joins them as strings"],a:0},
+      {w:9,n:10,q:"Which print() parameter prevents a trailing newline by default?",o:["sep","end","flush","file"],a:1},
+      {w:9,n:11,q:"How do you mix text and numbers in one print() call in Week 9?",o:["Use + directly","Wrap numbers in {}","Separate them with a comma","Cast text to int"],a:2},
+      {w:9,n:12,q:"Which function retrieves the data type of a variable in Python?",o:["typeof()","datatype()","isinstance()","type()"],a:3},
+      {w:9,n:13,q:"Are Python variable names case-sensitive?",o:["Yes, a and A are distinct","No, they fold to lowercase","Only for uppercase names","Only inside functions"],a:0},
+      {w:9,n:14,q:"Which variable name is ILLEGAL in Python?",o:["_my_var","2myvar","myVar","MYVAR"],a:1},
+      {w:9,n:15,q:"Which naming convention capitalizes every word, including the first?",o:["Camel Case","Snake Case","Pascal Case","Kebab Case"],a:2},
+      {w:9,n:16,q:"What is extracting collection values into variables called in Week 9?",o:["Casting","Slicing","Concatenation","Unpacking"],a:3},
+      {w:9,n:17,q:"What error occurs when combining x = 5 and y = \"John\" with print(x + y)?",o:["TypeError","ValueError","SyntaxError","IndentationError"],a:0},
+      {w:9,n:18,q:"In Week 9's global variable example with x = \"awesome\" and a local x = \"fantastic\" inside myfunc(), what does print('Python is ' + x) after myfunc() output?",o:["Python is fantastic","Python is awesome","Python is None","Raises NameError"],a:1},
+      {w:9,n:19,q:"Which keyword allows changing a global variable inside a function?",o:["extern","nonlocal","global","static"],a:2},
+      {w:9,n:20,q:"Which built-in category contains dict?",o:["Sequence Types","Set Types","Binary Types","Mapping Type"],a:3},
+      {w:9,n:21,q:"Which built-in category contains frozenset?",o:["Set Types","Mapping Type","Text Type","Numeric Types"],a:0},
+      {w:9,n:22,q:"Which built-in category contains bytearray and memoryview?",o:["Sequence Types","Binary Types","Boolean Type","Text Type"],a:1},
+      {w:9,n:23,q:"What are the three numeric types in Python?",o:["int, long, float","int, double, complex","int, float, complex","byte, int, float"],a:2},
+      {w:9,n:24,q:"Which letter marks the imaginary part of a Python complex number?",o:["i","k","z","j"],a:3},
+      {w:9,n:25,q:"What does int(2.8) produce during casting?",o:["2","3","2.8","2.0"],a:0},
+      {w:9,n:26,q:"What does float(\"4.2\") produce during casting?",o:["4","4.2","\"4.2\"","5.0"],a:1},
+      {w:9,n:27,q:"What does str(3.0) produce during casting?",o:["3","3.0","'3.0'","None"],a:2},
+      {w:9,n:28,q:"Does Python have a separate character data type?",o:["Yes, char","Yes, rune","Only in ASCII mode","No, a single character is a string of length 1"],a:3},
+      {w:9,n:29,q:"Given a = \"Hello, World!\", what does a[1] return?",o:["'e'","'H'","'l'","','"],a:0},
+      {w:9,n:30,q:"Given a = \"Hello, World!\", what does len(a) return?",o:["12","13","14","11"],a:1},
+      {w:9,n:31,q:"Which keyword tests whether a substring is absent from a string?",o:["without","exclude","not in","is not"],a:2},
+      {w:9,n:32,q:"What does \"Hello, World!\".replace(\"H\", \"J\") return?",o:["\"Hello, World!\"","\"Jello, world!\"","\"JELLO, WORLD!\"","\"Jello, World!\""],a:3},
+      {w:9,n:33,q:"Which operator concatenates two strings?",o:["+","&","*","."],a:0},
+      {w:9,n:34,q:"In which Python version were f-strings introduced?",o:["Python 2.7","Python 3.6","Python 3.8","Python 3.10"],a:1},
+      {w:9,n:35,q:"What does f\"The price is {59:.2f} dollars\" output?",o:["The price is 59 dollars","The price is 59.0 dollars","The price is 59.00 dollars","The price is 59.000 dollars"],a:2},
+      {w:9,n:36,q:"What does \"Hello, World!\".split(\",\") return?",o:["('Hello', ' World!')","{'Hello', ' World!'}","\"Hello World!\"","['Hello', ' World!']"],a:3},
+      {w:9,n:37,q:"Which escape sequence represents a tab in Python?",o:["\\t","\\n","\\r","\\b"],a:0},
+      {w:9,n:38,q:"Which escape sequence represents a backslash?",o:["\\/","\\\\","\\b","\\f"],a:1},
+      {w:9,n:39,q:"Which of the following evaluates to False with bool()?",o:["bool(\"abc\")","bool(123)","bool(())","bool([\"apple\"])"],a:2},
+      {w:9,n:40,q:"What does isinstance(200.90, int) return?",o:["True","1","None","False"],a:3},
+      {w:9,n:41,q:"Which operator performs floor division in Python?",o:["//","/","%","**"],a:0},
+      {w:9,n:42,q:"Given x = 15 and y = 4, what is x / y?",o:["3","3.75","4.0","3.5"],a:1},
+      {w:9,n:43,q:"Given x = 5, what does x &= 3 produce?",o:["7","3","1","5"],a:2},
+      {w:9,n:44,q:"Given x = 5, what does x |= 3 produce?",o:["1","3","5","7"],a:3},
+      {w:9,n:45,q:"Which operator is the walrus assignment operator in Week 9?",o:[":=","==","+=","<<="],a:0},
+      {w:9,n:46,q:"Which logical operator reverses a Boolean result?",o:["and","not","or","xor"],a:1},
+      {w:9,n:47,q:"Given x = [\"apple\", \"banana\"], y = [\"apple\", \"banana\"], and z = x, what is x is y?",o:["True","None","False","Error"],a:2},
+      {w:9,n:48,q:"Using those same lists (z = x), what is x is z?",o:["False","None","0","True"],a:3},
+      {w:9,n:49,q:"Which bitwise operator shifts left by pushing zeros in from the right?",o:["<<",">>","^","~"],a:0},
+      {w:9,n:50,q:"What does print(100 + 5 * 3) output?",o:["315","108","115","150"],a:2},
+      {w:9,n:51,q:"In Week 9's operator precedence table, which operator has the highest precedence?",o:["**","*","not","()"],a:3},
+      {w:9,n:52,q:"In Week 9's operator precedence table, which operator has the lowest precedence?",o:["or","and","not","=="],a:0},
+      {w:9,n:53,q:"What does print(5 + 4 - 7 + 3) output?",o:["1","5","19","-1"],a:1},
+      {w:9,n:54,q:"Which list slice returns ['cherry', 'orange', 'kiwi'] from the 7-item fruit list?",o:["thislist[2:]","thislist[:4]","thislist[2:5]","thislist[-1:]"],a:2},
+      {w:9,n:55,q:"After thislist.insert(2, \"watermelon\") on [\"apple\", \"banana\", \"cherry\"], what is thislist?",o:["['watermelon', 'apple', 'banana', 'cherry']","['apple', 'watermelon', 'banana', 'cherry']","['apple', 'banana', 'cherry', 'watermelon']","['apple', 'banana', 'watermelon', 'cherry']"],a:3},
+      {w:9,n:56,q:"Which tuple property allows (\"apple\", \"banana\", \"cherry\") to be indexed starting at [0]?",o:["Ordered","Unordered","Mutable","Unindexed"],a:0},
+      {w:9,n:57,q:"Which set method removes an item without raising an error if it is absent?",o:["remove()","discard()","pop()","clear()"],a:1},
+      {w:9,n:58,q:"In Week 9's Set Items note, which two values are treated as duplicates?",o:["True and \"1\"","False and None","True and 1","0 and \"\""],a:2},
+      {w:9,n:59,q:"In Week 9's Dictionary slide, when did dictionaries become ordered?",o:["Python 3.6 and earlier","Python 2.7","Python 3.9","Python 3.7 and later"],a:3},
+      {w:9,n:60,q:"Why is car.keys() called a view in Week 9?",o:["Changes to the dictionary are reflected in it","It converts keys into a tuple","It prevents modifying keys","It deletes duplicate values"],a:0},
+      {w:9,n:61,q:"Which algorithm control structure executes steps in order with no condition?",o:["Selection","Sequence","Iteration","Recursion"],a:1},
+      {w:9,n:62,q:"What is the selection structure also called in Week 9?",o:["Loop structure","Branching structure","Decision structure","Sequential structure"],a:2},
+      {w:9,n:63,q:"Which control structure repeats a block of instructions based on a logical test?",o:["Sequence","Selection","Assignment","Iteration"],a:3},
+      {w:9,n:64,q:"Which three loop implementations are listed under Iteration in Week 9?",o:["Repeat Until Loop, The While Loop, The For Loop","Do-While, For, Foreach","While, Until, Switch","For, Range, Break"],a:0},
+      {w:9,n:65,q:"What error does Week 9 show when an if body is not indented?",o:["SyntaxError","IndentationError","NameError","TypeError"],a:1},
+      {w:9,n:66,q:"In Week 9's Multiple Statements in If Block slide, what is required of all statements inside the block?",o:["Separate if headers","Semicolons at the end","Identical indentation level","global declarations"],a:2},
+      {w:9,n:67,q:"What does print(2 ** 5) output in Week 9's Example 2?",o:["10","25","64","32"],a:3},
+      {w:9,n:68,q:"What does print(15 // 2) output in Week 9's Example 3?",o:["7","7.5","8","1"],a:0},
+      {w:9,n:69,q:"What does print(5 % 2) output in Week 9's Example 4?",o:["2","1","0","2.5"],a:1},
+      {w:9,n:70,q:"Given x = 5, what does x += 3 output?",o:["53","15","8","2"],a:2},
+      {w:9,n:71,q:"Given x = 5, what does x **= 3 output?",o:["15","25","243","125"],a:3},
+      {w:9,n:72,q:"Given x = 5 and y = 3, what does x != y return?",o:["True","False","2","None"],a:0},
+      {w:9,n:73,q:"Given x = 5, what does print(not(x > 3 and x < 10)) output?",o:["True","False","5","None"],a:1},
+      {w:9,n:74,q:"In Week 9's Identity Operators, what does x is not y return for two distinct equal lists?",o:["False","None","True","1"],a:2},
+      {w:9,n:75,q:"What does print((6 + 3) - (6 + 3)) output?",o:["9","18","-9","0"],a:3},
+      {w:9,n:76,q:"Which list slice returns ['cherry', 'orange', 'kiwi', 'melon', 'mango']?",o:["thislist[2:]","thislist[:2]","thislist[2:5]","thislist[-2:]"],a:0},
+      {w:9,n:77,q:"Which list slice returns ['apple', 'banana', 'cherry', 'orange']?",o:["thislist[0:3]","thislist[:4]","thislist[4:]","thislist[:3]"],a:1},
+      {w:9,n:78,q:"After thislist[1] = \"blackcurrant\" on [\"apple\", \"banana\", \"cherry\"], what is thislist?",o:["['blackcurrant', 'banana', 'cherry']","['apple', 'banana', 'blackcurrant']","['apple', 'blackcurrant', 'cherry']","['apple', 'blackcurrant', 'banana', 'cherry']"],a:2},
+      {w:9,n:79,q:"After thislist.append(\"orange\") on [\"apple\", \"banana\", \"cherry\"], what is thislist?",o:["['orange', 'apple', 'banana', 'cherry']","['apple', 'orange', 'banana', 'cherry']","['apple', 'banana', 'orange']","['apple', 'banana', 'cherry', 'orange']"],a:3},
+      {w:9,n:80,q:"After thislist.remove(\"banana\") on [\"apple\", \"banana\", \"cherry\"], what is thislist?",o:["['apple', 'cherry']","['banana', 'cherry']","['apple', 'banana']","[]"],a:0},
+      {w:9,n:81,q:"After del thislist[0] on [\"apple\", \"banana\", \"cherry\"], what is thislist?",o:["['apple', 'cherry']","['banana', 'cherry']","['apple', 'banana']","['cherry']"],a:1},
+      {w:9,n:82,q:"Can a tuple be created without parentheses in Week 9?",o:["No, parentheses are mandatory","Only if it has one item","Yes, comma-separated values work","Only with tuple()"],a:2},
+      {w:9,n:83,q:"Which statement about sets in Week 9 is FALSE?",o:["Sets do not allow duplicate values","Sets are unordered","Sets can be added to and removed from","Sets can be accessed by index [0]"],a:3},
+      {w:9,n:84,q:"In thisset = {\"apple\", \"banana\", \"cherry\", False, True, 0}, which duplicate is removed?",o:["0","True","\"apple\"","\"cherry\""],a:0},
+      {w:9,n:85,q:"Which method adds one new item to a set?",o:["append()","add()","insert()","extend()"],a:1},
+      {w:9,n:86,q:"In thisdict = {\"brand\": \"Ford\", \"model\": \"Mustang\", \"year\": 1964, \"year\": 2020}, what is len(thisdict)?",o:["4","2","3","5"],a:2},
+      {w:9,n:87,q:"Which dictionary method gives the same lookup behavior as thisdict[\"model\"]?",o:["keys()","items()","values()","get()"],a:3},
+      {w:9,n:88,q:"How do you add a new \"color\": \"red\" pair to thisdict in Week 8/9?",o:["thisdict[\"color\"] = \"red\"","thisdict.add(\"color\", \"red\")","thisdict.append(\"color\", \"red\")","thisdict.insert(\"color\", \"red\")"],a:0},
+      {w:9,n:89,q:"Which method removes a dictionary item by key name?",o:["remove()","pop()","discard()","clear()"],a:1},
+      {w:9,n:90,q:"Which keyword removes a dictionary item by key name?",o:["unset","drop","del","erase"],a:2},
+      {w:9,n:91,q:"In Week 9's sequence algorithm for the average of six numbers, what is Step 3?",o:["Start","Input Sum","Output Average","Average = Sum / 6"],a:3},
+      {w:9,n:92,q:"In Week 9's selection structure form, what happens if the condition is false?",o:["else runs Task B","The program halts","Task A repeats","A syntax error occurs"],a:0},
+      {w:9,n:93,q:"Which comparison operator is listed as <> on Week 9's control-structures slide?",o:["Equal to","Not equal to","Less than or equal to","Greater than"],a:1},
+      {w:9,n:94,q:"In Week 9's IF STATEMENT slide, what happens when the condition is false?",o:["The if block repeats","An exception is raised","The statement is ignored and the next appropriate statement executes","The else block is mandatory"],a:2},
+      {w:9,n:95,q:"Which statement about THE IF-ELSE STATEMENT is made in Week 9?",o:["else can appear without if","Conditions must use =","Indentation is ignored","if-else never appears without if"],a:3},
+      {w:9,n:96,q:"In Week 9's flowchart diagram, which shape represents a Decision test?",o:["Diamond","Rectangle","Hexagon","Circle"],a:0},
+      {w:9,n:97,q:"In Week 9's flowchart diagram, which shape represents Repetition (while condition)?",o:["Diamond","Hexagon","Rectangle","Oval"],a:1},
+      {w:9,n:98,q:"What does a = 33; b = 200; if b > a: print(\"b is greater than a\") print?",o:["a is greater than b","True","b is greater than a","Nothing"],a:2},
+      {w:9,n:99,q:"What does number = 15; if number > 0: print(\"The number is positive\") print?",o:["True","15","Positive","The number is positive"],a:3},
+      {w:9,n:100,q:"In Week 9's Multiple Statements in If Block example with age = 20, how many lines print?",o:["3","1","2","0"],a:0}
+    ];
+
+    const EXAM_SIZE = 30;
+    const EXAM_SECONDS = 15 * 60;
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // Application state
+    const state = {
+      candidate: '',
+      scopeLabel: 'All Weeks',
+      questions: [],
+      currentIndex: 0,
+      answers: {},
+      remainingSeconds: EXAM_SECONDS,
+      timerId: null,
+      submitted: false,
+      autoSubmitted: false
+    };
+
+    // DOM elements
+    const startScreen = document.getElementById('startScreen');
+    const examScreen = document.getElementById('examScreen');
+    const resultsScreen = document.getElementById('resultsScreen');
+    const headerStatus = document.getElementById('headerStatus');
+    const timerBadge = document.getElementById('timerBadge');
+    const startForm = document.getElementById('startForm');
+    const candidateInput = document.getElementById('candidateName');
+    const nameError = document.getElementById('nameError');
+    const weekFilter = document.getElementById('weekFilter');
+    const submitModal = document.getElementById('submitModal');
+
+    // Fisher-Yates shuffle
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function buildAttemptQuestions(weekValue) {
+      const pool = weekValue === 'ALL'
+        ? QUESTION_BANK
+        : QUESTION_BANK.filter(item => String(item.w) === String(weekValue));
+
+      const selected = shuffleArray(pool).slice(0, EXAM_SIZE);
+      return selected.map((item, idx) => {
+        const indexedOptions = item.o.map((text, origIdx) => ({
+          text,
+          isCorrect: origIdx === item.a
+        }));
+        const shuffledOptions = shuffleArray(indexedOptions);
+        const correctOptionIdx = shuffledOptions.findIndex(opt => opt.isCorrect);
+        return {
+          uid: idx,
+          week: item.w,
+          origNum: item.n,
+          prompt: item.q,
+          options: shuffledOptions.map(o => o.text),
+          correctIdx: correctOptionIdx
+        };
+      });
+    }
+
+    function startTimer() {
+      clearInterval(state.timerId);
+      state.remainingSeconds = EXAM_SECONDS;
+      updateTimerUI();
+
+      state.timerId = setInterval(() => {
+        state.remainingSeconds -= 1;
+        updateTimerUI();
+        if (state.remainingSeconds <= 0) {
+          clearInterval(state.timerId);
+          state.autoSubmitted = true;
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      timerBadge.textContent = formatTime(Math.max(0, state.remainingSeconds));
+      timerBadge.className = 'px-3.5 py-1.5 rounded-full font-mono text-sm font-bold border transition ';
+      if (state.remainingSeconds <= 60) {
+        timerBadge.className += 'bg-rose-100 text-rose-800 border-rose-300 animate-pulse';
+      } else if (state.remainingSeconds <= 180) {
+        timerBadge.className += 'bg-amber-100 text-amber-900 border-amber-300';
+      } else {
+        timerBadge.className += 'bg-indigo-100 text-indigo-800 border-indigo-200';
+      }
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+      document.getElementById('questionNumberBadge').textContent = `Question ${state.currentIndex + 1} of ${total}`;
+      document.getElementById('questionWeekBadge').textContent = `Week ${q.week}`;
+      document.getElementById('questionPrompt').textContent = q.prompt;
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+
+      q.options.forEach((optText, idx) => {
+        const selected = state.answers[q.uid] === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${
+          selected
+            ? 'border-indigo-600 bg-indigo-50/90 text-slate-900 shadow-xs'
+            : 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-slate-800'
+        }`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+            selected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'
+          }">${LETTERS[idx]}</span>
+          <span class="text-sm sm:text-base leading-snug pt-0.5">${escapeHtml(optText)}</span>
+        `;
+        btn.addEventListener('click', () => {
+          state.answers[q.uid] = idx;
+          renderQuestion();
+          renderNavigator();
+          updateProgress();
+        });
+        container.appendChild(btn);
+      });
+
+      document.getElementById('prevBtn').disabled = state.currentIndex === 0;
+      document.getElementById('nextBtn').textContent = state.currentIndex === total - 1 ? 'Review / Finish' : 'Next →';
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById('navigatorGrid');
+      grid.innerHTML = '';
+      state.questions.forEach((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const isAnswered = state.answers[q.uid] !== undefined;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+        let cls = 'h-9 rounded-xl text-xs font-bold transition ';
+        if (isCurrent) cls += 'bg-indigo-600 text-white ring-2 ring-indigo-300';
+        else if (isAnswered) cls += 'bg-emerald-500 text-white hover:bg-emerald-600';
+        else cls += 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          renderQuestion();
+          renderNavigator();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateProgress() {
+      const total = state.questions.length;
+      const answered = Object.keys(state.answers).length;
+      document.getElementById('answeredCount').textContent = answered;
+      document.getElementById('progressBar').style.width = `${(answered / total) * 100}%`;
+    }
+
+    function openSubmitModal() {
+      const total = state.questions.length;
+      const answered = Object.keys(state.answers).length;
+      const unanswered = total - answered;
+      document.getElementById('modalSummary').textContent =
+        `You have answered ${answered} of ${total} questions (${unanswered} unanswered). Do you want to submit now?`;
+      submitModal.classList.remove('hidden');
+      submitModal.classList.add('flex');
+    }
+
+    function closeSubmitModal() {
+      submitModal.classList.add('hidden');
+      submitModal.classList.remove('flex');
+    }
+
+    function submitExam() {
+      if (state.submitted) return;
+      state.submitted = true;
+      clearInterval(state.timerId);
+      closeSubmitModal();
+
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+
+      const reviewContainer = document.getElementById('reviewContainer');
+      reviewContainer.innerHTML = '';
+
+      state.questions.forEach((q, idx) => {
+        const userIdx = state.answers[q.uid];
+        const isSkipped = userIdx === undefined;
+        const isCorrect = !isSkipped && userIdx === q.correctIdx;
+
+        if (isSkipped) skipped++;
+        else if (isCorrect) correct++;
+        else wrong++;
+
+        const card = document.createElement('div');
+        card.className = `p-4 sm:p-5 rounded-2xl border-2 ${
+          isCorrect
+            ? 'border-emerald-200 bg-emerald-50/50'
+            : isSkipped
+              ? 'border-amber-200 bg-amber-50/50'
+              : 'border-rose-200 bg-rose-50/50'
+        }`;
+
+        const statusLabel = isCorrect
+          ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">Correct</span>'
+          : isSkipped
+            ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-600 text-white">Unanswered</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white">Incorrect</span>';
+
+        const userAnswerText = isSkipped
+          ? 'No answer selected'
+          : `${LETTERS[userIdx]}. ${q.options[userIdx]}`;
+        const correctAnswerText = `${LETTERS[q.correctIdx]}. ${q.options[q.correctIdx]}`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-slate-500">Q${idx + 1} • Week ${q.week}</span>
+            ${statusLabel}
+          </div>
+          <p class="font-semibold text-slate-900 mb-3">${escapeHtml(q.prompt)}</p>
+          <div class="text-sm space-y-1">
+            <div class="${isCorrect ? 'text-emerald-800 font-semibold' : 'text-rose-800 font-semibold'}">
+              Your answer: ${escapeHtml(userAnswerText)}
+            </div>
+            <div class="text-emerald-900 font-semibold">
+              Correct answer: ${escapeHtml(correctAnswerText)}
+            </div>
+          </div>
+        `;
+        reviewContainer.appendChild(card);
+      });
+
+      const total = state.questions.length;
+      const pct = Math.round((correct / total) * 100);
+
+      document.getElementById('autoSubmitBanner').classList.toggle('hidden', !state.autoSubmitted);
+      document.getElementById('resultCandidate').textContent = state.candidate;
+      document.getElementById('resultScope').textContent = state.scopeLabel;
+      document.getElementById('scoreText').textContent = `${correct} / ${total}`;
+      document.getElementById('percentText').textContent = `${pct}%`;
+      document.getElementById('correctCount').textContent = correct;
+      document.getElementById('wrongCount').textContent = wrong;
+      document.getElementById('skippedCount').textContent = skipped;
+      document.getElementById('copyFeedback').classList.add('hidden');
+
+      headerStatus.classList.add('hidden');
+      headerStatus.classList.remove('flex');
+      examScreen.classList.add('hidden');
+      resultsScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildSummaryText() {
+      const total = state.questions.length;
+      let correct = 0;
+      state.questions.forEach(q => {
+        if (state.answers[q.uid] === q.correctIdx) correct++;
+      });
+      const pct = Math.round((correct / total) * 100);
+      return [
+        'COS 201 — Computer Programming CBT Results',
+        `Candidate: ${state.candidate}`,
+        `Scope: ${state.scopeLabel}`,
+        `Score: ${correct} / ${total} (${pct}%)`,
+        'Built by VICTOR ARTISTIC DESIGN'
+      ].join('\n');
+    }
+
+    function copyResultsToClipboard() {
+      const text = buildSummaryText();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('copyFeedback').classList.remove('hidden');
+      } catch (err) {
+        document.getElementById('copyFeedback').textContent = 'Unable to copy automatically.';
+        document.getElementById('copyFeedback').classList.remove('hidden');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // Event listeners
+    startForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = candidateInput.value.trim();
+      if (!name) {
+        nameError.classList.remove('hidden');
+        candidateInput.focus();
+        return;
+      }
+      nameError.classList.add('hidden');
+
+      const weekVal = weekFilter.value;
+      state.candidate = name;
+      state.scopeLabel = weekVal === 'ALL' ? 'All Weeks (Weeks 1–9)' : `Week ${weekVal}`;
+      state.questions = buildAttemptQuestions(weekVal);
+      state.currentIndex = 0;
+      state.answers = {};
+      state.submitted = false;
+      state.autoSubmitted = false;
+
+      document.getElementById('displayCandidate').textContent = state.candidate;
+      startScreen.classList.add('hidden');
+      resultsScreen.classList.add('hidden');
+      examScreen.classList.remove('hidden');
+      headerStatus.classList.remove('hidden');
+      headerStatus.classList.add('flex');
+
+      renderQuestion();
+      renderNavigator();
+      updateProgress();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuestion();
+        renderNavigator();
+      }
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+        renderNavigator();
+      } else {
+        openSubmitModal();
+      }
+    });
+
+    document.getElementById('headerSubmitBtn').addEventListener('click', openSubmitModal);
+    document.getElementById('cancelSubmitBtn').addEventListener('click', closeSubmitModal);
+    document.getElementById('confirmSubmitBtn').addEventListener('click', submitExam);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    document.getElementById('copyBtn').addEventListener('click', copyResultsToClipboard);
+    document.getElementById('retryBtn').addEventListener('click', () => {
+      clearInterval(state.timerId);
+      resultsScreen.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (examScreen.classList.contains('hidden') || !submitModal.classList.contains('hidden')) return;
+      const key = e.key.toUpperCase();
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+
+      const map = { '1': 0, 'A': 0, '2': 1, 'B': 1, '3': 2, 'C': 2, '4': 3, 'D': 3 };
+      if (key in map) {
+        state.answers[q.uid] = map[key];
+        renderQuestion();
+        renderNavigator();
+        updateProgress();
+      } else if (e.key === 'ArrowLeft' && state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuestion();
+        renderNavigator();
+      } else if (e.key === 'ArrowRight' && state.currentIndex < state.questions.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+        renderNavigator();
+      }
+    });
+  </script>
+</body>
+</html>
